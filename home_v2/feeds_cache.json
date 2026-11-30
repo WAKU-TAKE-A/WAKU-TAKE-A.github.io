@@ -6,7 +6,8 @@
   "lang": "Java",
   "stars": 3,
   "updated": "2026-11-09",
-  "featured": true
+  "featured": true,
+  "icon": "assets/proj-ijtoolsusingopencv.svg"
  },
  "repo:IJToolsUsingOnnxruntime": {
   "name": "IJToolsUsingOnnxruntime",
@@ -15,7 +16,8 @@
   "lang": "Java",
   "stars": 0,
   "updated": "2026-11-09",
-  "featured": true
+  "featured": true,
+  "icon": "assets/proj-ijtoolsusingonnxruntime.svg"
  },
  "repo:adoc-pptx-compiler": {
   "name": "adoc-pptx-compiler",
@@ -24,7 +26,8 @@
   "lang": "Python",
   "stars": 0,
   "updated": "2026-11-11",
-  "featured": false
+  "featured": false,
+  "icon": "assets/proj-adoc-pptx-compiler.svg"
  },
  "repo:axis-vapix-configurator": {
   "name": "axis-vapix-configurator",
@@ -33,7 +36,8 @@
   "lang": "Python",
   "stars": 0,
   "updated": "2026-11-21",
-  "featured": false
+  "featured": false,
+  "icon": "assets/proj-axis-vapix-configurator.svg"
  },
  "repo:md-pptx-injector": {
   "name": "md-pptx-injector",
@@ -42,7 +46,8 @@
   "lang": "Python",
   "stars": 0,
   "updated": "2026-10-17",
-  "featured": false
+  "featured": false,
+  "icon": "assets/proj-md-pptx-injector.svg"
  },
  "https://waku-take-a.blogspot.com/feeds/posts/default?alt=rss&max-results=30": [
   {
@@ -255,5 +260,15 @@
    "sort": 1539428820.0,
    "image": null
   }
- ]
+ ],
+ "repo:local-perspective-correction": {
+  "name": "local-perspective-correction",
+  "url": "https://github.com/WAKU-TAKE-A/local-perspective-correction",
+  "desc": "画像上の局所分解能を用いた平面透視補正",
+  "lang": "Python",
+  "stars": 0,
+  "updated": "2026-11-13",
+  "featured": false,
+  "icon": "assets/proj-local-perspective-correction.svg"
+ }
 }

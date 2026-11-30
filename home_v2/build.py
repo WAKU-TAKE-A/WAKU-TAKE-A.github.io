@@ -15,7 +15,7 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 SOURCES, CACHE, OUT = BASE / "sources.json", BASE / "feeds_cache.json", BASE / "index.html"
-NS = {"content": "http://purl.org/rss/1.0/modules/content/"}
+NS = {"content": "http://purl.org/rss/1.0/modules/content/", "media": "http://search.yahoo.com/mrss/"}
 
 def get_json(url):
     req = urllib.request.Request(url, headers={"User-Agent": "home-v2-build/1.0", "Accept": "application/vnd.github+json"})
@@ -38,6 +38,11 @@ def fetch_feed(url):
         thumb = None
         m = re.search(r'<img[^>]+src="(https?://[^"]+)"', body)
         if m and "feedburner" not in m.group(1): thumb = m.group(1)
+        if not thumb:
+            mt = item.find("media:thumbnail", NS)
+            if mt is not None and mt.get("url"):
+                # Blogger gives a 72px thumbnail; the same URL serves larger sizes.
+                thumb = mt.get("url").replace("/s72-c/", "/s800/")
         items.append({"title": title, "url": link, "date": dt.strftime("%Y.%m.%d") if dt else "",
                       "sort": dt.timestamp() if dt else 0, "image": thumb})
     items.sort(key=lambda x: x["sort"], reverse=True)
@@ -61,7 +66,7 @@ def main():
             d = get_json(f"https://api.github.com/repos/WAKU-TAKE-A/{repo}")
             info = {"name": d["name"], "url": d["html_url"], "desc": d.get("description") or p["desc"],
                     "lang": d.get("language") or "", "stars": d.get("stargazers_count", 0),
-                    "updated": (d.get("updated_at") or "")[:10]}
+                    "updated": (d.get("pushed_at") or d.get("updated_at") or "")[:10]}
             cache[key] = info
         except Exception as e:
             print(f"WARN: repo fetch failed ({repo}): {e}", file=sys.stderr)
@@ -69,6 +74,7 @@ def main():
                     "desc": p["desc"], "lang": "", "stars": "", "updated": ""}
             used_cache = True
         info["featured"] = bool(p.get("featured"))
+        info["icon"] = p.get("icon", "")
         projects.append(info)
 
     latest = []
@@ -80,28 +86,33 @@ def main():
             print(f"WARN: feed fetch failed: {e}", file=sys.stderr)
             items = cache.get(key, []); used_cache = True
         for it in items[: feed.get("latest_count", 3)]:
-            it = dict(it); it["platform"] = feed["platform"]; latest.append(it)
+            it = dict(it); it["platform"] = feed["platform"]
+            override = (site.get("blog_image_overrides") or {}).get(it["url"])
+            if override: it["image"] = override
+            latest.append(it)
     CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
 
     def project_html(p):
         cls = "proj proj--big" if p["featured"] else "proj"
         meta = " · ".join(x for x in [esc(p["lang"]), f"★ {p['stars']}" if p["stars"] != "" else "", f"更新 {esc(p['updated'])}" if p["updated"] else ""] if x)
+        icon = f'<img class="proj-icon" src="./{esc(p["icon"])}" alt="">' if p.get("icon") else ""
         return f"""<a class="{cls}" href="{esc(p['url'])}" target="_blank" rel="noopener" data-search="{esc((p['name']+' '+p['desc']+' '+p['lang']).lower())}">
-        <div class="proj-top"><span class="tag">OSS</span><span class="proj-meta">{meta}</span></div>
-        <h3>{esc(p['name'])}</h3><p>{esc(p['desc'])}</p><span class="arrow">GitHubで開く →</span></a>"""
+        <div class="proj-head">{icon}<div class="proj-headtext"><div class="proj-top"><span class="tag">OSS</span><span class="proj-meta">{meta}</span></div>
+        <h3>{esc(p['name'])}</h3></div></div><p>{esc(p['desc'])}</p></a>"""
 
     def wb_html(w):
+        icon = f'<img class="proj-icon" src="./{esc(w["icon"])}" alt="">' if w.get("icon") else ""
         return f"""<a class="wb" href="{esc(site['old_site_url'])}" data-search="{esc((w['title']+' '+w['desc']+' '+w['tag']).lower())}">
-        <div class="proj-top"><span class="tag tag--alt">{esc(w['tag'])}</span></div>
-        <h3>{esc(w['title'])}</h3><p>{esc(w['desc'])}</p><span class="arrow">旧サイトで探す →</span></a>"""
+        <div class="proj-head">{icon}<div class="proj-headtext"><div class="proj-top"><span class="tag tag--alt">{esc(w['tag'])}</span></div>
+        <h3>{esc(w['title'])}</h3></div></div><p>{esc(w['desc'])}</p></a>"""
 
     def card_html(c):
-        media = (f'<div class="card-media"><img src="{esc(c["image"])}" alt="" loading="lazy"></div>' if c.get("image")
-                 else f'<div class="card-media card-media--fallback"><span>{esc(c["platform"])}</span></div>')
+        img = c.get("image") or site.get("blog_fallback_image", "")
+        media = f'<div class="card-media"><img src="{esc(img)}" alt="" loading="lazy"></div>' if img else ""
         date = f'<span class="card-date">{esc(c["date"])}</span>' if c.get("date") else ""
         return f"""<a class="card" href="{esc(c['url'])}" target="_blank" rel="noopener">{media}
         <div class="card-body"><div class="card-meta"><span class="tag">{esc(c['platform'])}</span>{date}</div>
-        <h3 class="card-title">{esc(c['title'])}</h3><span class="arrow">読む →</span></div></a>"""
+        <h3 class="card-title">{esc(c['title'])}</h3></div></a>"""
 
     movies = [c for c in cfg.get("manual_cards", []) if c["platform"] == "YouTube"]
     movie_section = ""
@@ -132,7 +143,7 @@ def main():
 <body>
 <header class="header">
   <a class="brand" href="#top"><span class="brand-mark">W</span><span>{esc(site['name'])}</span><span class="badge">{esc(site['test_label'])}</span></a>
-  <nav><a href="#projects">Projects</a><a href="#workbench">Workbench</a><a href="#writing">Writing</a><a href="#about">About</a></nav>
+  <nav><a href="#articles">記事</a><a href="#writing">ブログ</a><a href="#software">作成したソフト</a><a href="#about">About</a></nav>
 </header>
 
 <section class="hero" id="top">
@@ -141,37 +152,36 @@ def main():
   <p class="hero-jp">{esc(site['hero_jp'])}</p>
   <p class="lead">{esc(site['hero_lead'])}</p>
   <div class="hero-actions">
-    <a class="btn btn--accent" href="#projects">OSSを見る</a>
-    <a class="btn" href="{esc(site['old_site_url'])}">Tips（旧サイト）を開く</a>
+    <a class="btn btn--accent" href="#articles">記事を読む</a>
     <a class="btn" href="{esc(site['blog_url'])}" target="_blank" rel="noopener">ブログ</a>
+    <a class="btn" href="#software">作成したソフト</a>
   </div>
   <div class="search">
     <input id="q" type="search" placeholder="このページ内のカードを検索（例: ImageJ、Python、PowerPoint）" aria-label="カード検索">
-    <span class="search-hint">入力すると Projects / Workbench が絞り込まれます</span>
+    <span class="search-hint">入力すると 記事 / 作成したソフト が絞り込まれます</span>
   </div>
 </section>
 
 <main>
-  <section class="section" id="projects">
-    <div class="section-head"><span class="label">PROJECTS</span><h2>OSS — 作ったもの</h2></div>
-    <div class="bento">
-      {"".join(project_html(p) for p in projects)}
-    </div>
-  </section>
-
-  <section class="section" id="workbench">
-    <div class="section-head"><span class="label">WORKBENCH</span><h2>Tips — 仕事で見返す</h2></div>
+  <section class="section" id="articles">
+    <div class="section-head"><span class="label">ARTICLES</span><h2>記事 — OSSと仕事Tips</h2></div>
     <p class="section-lead">記事の実体は旧サイトにあります。ここは入口だけです。昇格後は旧サイトが <strong>wiki.html</strong> になり、この欄から直リンクします。</p>
     <div class="bento bento--wb">
       {"".join(wb_html(w) for w in cfg.get("workbench", []))}
     </div>
-    <p><a class="btn" href="{esc(site['old_site_url'])}">旧サイト全体を開く →</a></p>
   </section>
 
   <section class="section" id="writing">
-    <div class="section-head"><span class="label">WRITING</span><h2>ブログ — 最新の記事</h2></div>
+    <div class="section-head"><span class="label">BLOGGER</span><h2>ブログ — 最新の記事</h2></div>
     <div class="cards">{"".join(card_html(c) for c in latest) or "<p>記事を取得できませんでした。</p>"}</div>
     {note}
+  </section>
+
+  <section class="section" id="software">
+    <div class="section-head"><span class="label">SOFTWARE</span><h2>作成したソフト</h2></div>
+    <div class="bento">
+      {"".join(project_html(p) for p in projects)}
+    </div>
   </section>
   {movie_section}
 
@@ -180,14 +190,13 @@ def main():
       <span class="label">ABOUT THIS TRIAL</span>
       <h2>このページは自分のサイトの「玄関化」試作です</h2>
       <p>元のサイトには一切手を入れていません。試作はこのフォルダ（home_v2）の中だけにあります。本体は GitHub / 旧サイト / Blogger に置いたまま、ここはカードとリンクの入口に徹します。</p>
-      <p class="note">生成日: {generated} ／ noindex 設定 ／ Projectsの言語・★数・更新日は生成時に GitHub API から取得</p>
+      <p class="note">生成日: {generated} ／ noindex 設定 ／ ソフトの言語・★数・更新日は生成時に GitHub API から取得</p>
     </div>
   </section>
 </main>
 
 <footer>
   <span>© 2026 {esc(site['name'])}</span>
-  <nav><a href="{esc(site['github_url'])}" target="_blank" rel="noopener">GitHub</a><a href="{esc(site['blog_url'])}" target="_blank" rel="noopener">Blogger</a><a href="{esc(site['old_site_url'])}">旧サイト</a></nav>
 </footer>
 <script>
 const q = document.getElementById('q');

@@ -11,7 +11,7 @@
 <body>
 <header class="header">
   <a class="brand" href="#top"><span class="brand-mark">W</span><span>WAKU-TAKE-A</span><span class="badge">HOME V2 - TRIAL</span></a>
-  <nav><a href="#projects">Projects</a><a href="#workbench">Workbench</a><a href="#writing">Writing</a><a href="#about">About</a></nav>
+  <nav><a href="#articles">記事</a><a href="#writing">ブログ</a><a href="#software">作成したソフト</a><a href="#about">About</a></nav>
 </header>
 
 <section class="hero" id="top">
@@ -20,67 +20,66 @@
   <p class="hero-jp">作ったものと、調べたことの玄関。</p>
   <p class="lead">ImageJプラグインを中心としたOSS、仕事で見返すTips、たまに書くブログ。置き場所はGitHubと旧サイトとブログに分かれているので、入口だけをここにまとめます。</p>
   <div class="hero-actions">
-    <a class="btn btn--accent" href="#projects">OSSを見る</a>
-    <a class="btn" href="../index.html">Tips（旧サイト）を開く</a>
+    <a class="btn btn--accent" href="#articles">記事を読む</a>
     <a class="btn" href="https://waku-take-a.blogspot.com/" target="_blank" rel="noopener">ブログ</a>
+    <a class="btn" href="#software">作成したソフト</a>
   </div>
   <div class="search">
     <input id="q" type="search" placeholder="このページ内のカードを検索（例: ImageJ、Python、PowerPoint）" aria-label="カード検索">
-    <span class="search-hint">入力すると Projects / Workbench が絞り込まれます</span>
+    <span class="search-hint">入力すると 記事 / 作成したソフト が絞り込まれます</span>
   </div>
 </section>
 
 <main>
-  <section class="section" id="projects">
-    <div class="section-head"><span class="label">PROJECTS</span><h2>OSS — 作ったもの</h2></div>
-    <div class="bento">
-      <a class="proj proj--big" href="https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV" target="_blank" rel="noopener" data-search="ijtoolsusingopencv imagej plugins using opencv java">
-        <div class="proj-top"><span class="tag">OSS</span><span class="proj-meta">Java · ★ 3 · 更新 2026-11-09</span></div>
-        <h3>IJToolsUsingOpenCV</h3><p>ImageJ plugins using OpenCV</p><span class="arrow">GitHubで開く →</span></a><a class="proj proj--big" href="https://github.com/WAKU-TAKE-A/IJToolsUsingOnnxruntime" target="_blank" rel="noopener" data-search="ijtoolsusingonnxruntime onnx runtime を推論エンジンとした yolo 物体検出・ポーズ推定・画像分類対応の imagej プラグイン群 java">
-        <div class="proj-top"><span class="tag">OSS</span><span class="proj-meta">Java · ★ 0 · 更新 2026-11-09</span></div>
-        <h3>IJToolsUsingOnnxruntime</h3><p>ONNX Runtime を推論エンジンとした YOLO 物体検出・ポーズ推定・画像分類対応の ImageJ プラグイン群</p><span class="arrow">GitHubで開く →</span></a><a class="proj" href="https://github.com/WAKU-TAKE-A/adoc-pptx-compiler" target="_blank" rel="noopener" data-search="adoc-pptx-compiler asciidoc 文書を、編集可能な powerpoint ファイルにコンパイルするツール python">
-        <div class="proj-top"><span class="tag">OSS</span><span class="proj-meta">Python · ★ 0 · 更新 2026-11-11</span></div>
-        <h3>adoc-pptx-compiler</h3><p>AsciiDoc 文書を、編集可能な PowerPoint ファイルにコンパイルするツール</p><span class="arrow">GitHubで開く →</span></a><a class="proj" href="https://github.com/WAKU-TAKE-A/local-perspective-correction" target="_blank" rel="noopener" data-search="local-perspective-correction 画像上の局所分解能を用いた平面透視補正 ">
-        <div class="proj-top"><span class="tag">OSS</span><span class="proj-meta"></span></div>
-        <h3>local-perspective-correction</h3><p>画像上の局所分解能を用いた平面透視補正</p><span class="arrow">GitHubで開く →</span></a><a class="proj" href="https://github.com/WAKU-TAKE-A/axis-vapix-configurator" target="_blank" rel="noopener" data-search="axis-vapix-configurator axis ネットワークカメラへ vapix で共通設定を一括適用するツール（hz・ip・パスワード・ntp/マニュアル時刻・初期化）。別サブネットのカメラへは一時 ip で到達する。 python">
-        <div class="proj-top"><span class="tag">OSS</span><span class="proj-meta">Python · ★ 0 · 更新 2026-11-21</span></div>
-        <h3>axis-vapix-configurator</h3><p>Axis ネットワークカメラへ VAPIX で共通設定を一括適用するツール（Hz・IP・パスワード・NTP/マニュアル時刻・初期化）。別サブネットのカメラへは一時 IP で到達する。</p><span class="arrow">GitHubで開く →</span></a><a class="proj" href="https://github.com/WAKU-TAKE-A/md-pptx-injector" target="_blank" rel="noopener" data-search="md-pptx-injector markdown to powerpoint converter with template support, custom layouts, and advanced formatting. python">
-        <div class="proj-top"><span class="tag">OSS</span><span class="proj-meta">Python · ★ 0 · 更新 2026-10-17</span></div>
-        <h3>md-pptx-injector</h3><p>Markdown to PowerPoint converter with template support, custom layouts, and advanced formatting.</p><span class="arrow">GitHubで開く →</span></a>
-    </div>
-  </section>
-
-  <section class="section" id="workbench">
-    <div class="section-head"><span class="label">WORKBENCH</span><h2>Tips — 仕事で見返す</h2></div>
+  <section class="section" id="articles">
+    <div class="section-head"><span class="label">ARTICLES</span><h2>記事 — OSSと仕事Tips</h2></div>
     <p class="section-lead">記事の実体は旧サイトにあります。ここは入口だけです。昇格後は旧サイトが <strong>wiki.html</strong> になり、この欄から直リンクします。</p>
     <div class="bento bento--wb">
       <a class="wb" href="../index.html" data-search="imagej / opencv プラグインの使い方と検証メモ imagej">
-        <div class="proj-top"><span class="tag tag--alt">ImageJ</span></div>
-        <h3>ImageJ / OpenCV</h3><p>プラグインの使い方と検証メモ</p><span class="arrow">旧サイトで探す →</span></a><a class="wb" href="../index.html" data-search="java / プラグイン開発 ビルド、配布、ハマりどころ java">
-        <div class="proj-top"><span class="tag tag--alt">Java</span></div>
-        <h3>Java / プラグイン開発</h3><p>ビルド、配布、ハマりどころ</p><span class="arrow">旧サイトで探す →</span></a><a class="wb" href="../index.html" data-search="python / 環境構築 venv、バッチ、ツールの導入手順 python">
-        <div class="proj-top"><span class="tag tag--alt">Python</span></div>
-        <h3>Python / 環境構築</h3><p>venv、バッチ、ツールの導入手順</p><span class="arrow">旧サイトで探す →</span></a><a class="wb" href="../index.html" data-search="r / 統計解析 解析の手順と再利用コード r">
-        <div class="proj-top"><span class="tag tag--alt">R</span></div>
-        <h3>R / 統計解析</h3><p>解析の手順と再利用コード</p><span class="arrow">旧サイトで探す →</span></a><a class="wb" href="../index.html" data-search="windows / 仕事tips 会社でそのまま見返す手順書 windows">
-        <div class="proj-top"><span class="tag tag--alt">Windows</span></div>
-        <h3>Windows / 仕事Tips</h3><p>会社でそのまま見返す手順書</p><span class="arrow">旧サイトで探す →</span></a><a class="wb" href="../index.html" data-search="サーバ / ネットワーク mqtt、カメラ、リモート接続まわり infra">
-        <div class="proj-top"><span class="tag tag--alt">Infra</span></div>
-        <h3>サーバ / ネットワーク</h3><p>MQTT、カメラ、リモート接続まわり</p><span class="arrow">旧サイトで探す →</span></a>
+        <div class="proj-head"><img class="proj-icon" src="./assets/wb-imagej.svg" alt=""><div class="proj-headtext"><div class="proj-top"><span class="tag tag--alt">ImageJ</span></div>
+        <h3>ImageJ / OpenCV</h3></div></div><p>プラグインの使い方と検証メモ</p></a><a class="wb" href="../index.html" data-search="java / プラグイン開発 ビルド、配布、ハマりどころ java">
+        <div class="proj-head"><img class="proj-icon" src="./assets/wb-java.svg" alt=""><div class="proj-headtext"><div class="proj-top"><span class="tag tag--alt">Java</span></div>
+        <h3>Java / プラグイン開発</h3></div></div><p>ビルド、配布、ハマりどころ</p></a><a class="wb" href="../index.html" data-search="python / 環境構築 venv、バッチ、ツールの導入手順 python">
+        <div class="proj-head"><img class="proj-icon" src="./assets/wb-python.svg" alt=""><div class="proj-headtext"><div class="proj-top"><span class="tag tag--alt">Python</span></div>
+        <h3>Python / 環境構築</h3></div></div><p>venv、バッチ、ツールの導入手順</p></a><a class="wb" href="../index.html" data-search="r / 統計解析 解析の手順と再利用コード r">
+        <div class="proj-head"><img class="proj-icon" src="./assets/wb-r.svg" alt=""><div class="proj-headtext"><div class="proj-top"><span class="tag tag--alt">R</span></div>
+        <h3>R / 統計解析</h3></div></div><p>解析の手順と再利用コード</p></a><a class="wb" href="../index.html" data-search="windows / 仕事tips 会社でそのまま見返す手順書 windows">
+        <div class="proj-head"><img class="proj-icon" src="./assets/wb-windows.svg" alt=""><div class="proj-headtext"><div class="proj-top"><span class="tag tag--alt">Windows</span></div>
+        <h3>Windows / 仕事Tips</h3></div></div><p>会社でそのまま見返す手順書</p></a><a class="wb" href="../index.html" data-search="サーバ / ネットワーク mqtt、カメラ、リモート接続まわり infra">
+        <div class="proj-head"><img class="proj-icon" src="./assets/wb-infra.svg" alt=""><div class="proj-headtext"><div class="proj-top"><span class="tag tag--alt">Infra</span></div>
+        <h3>サーバ / ネットワーク</h3></div></div><p>MQTT、カメラ、リモート接続まわり</p></a>
     </div>
-    <p><a class="btn" href="../index.html">旧サイト全体を開く →</a></p>
   </section>
 
   <section class="section" id="writing">
-    <div class="section-head"><span class="label">WRITING</span><h2>ブログ — 最新の記事</h2></div>
-    <div class="cards"><a class="card" href="https://waku-take-a.blogspot.com/2026/06/aiweaknesses001.html" target="_blank" rel="noopener"><div class="card-media card-media--fallback"><span>Blogger</span></div>
+    <div class="section-head"><span class="label">BLOGGER</span><h2>ブログ — 最新の記事</h2></div>
+    <div class="cards"><a class="card" href="https://waku-take-a.blogspot.com/2026/06/aiweaknesses001.html" target="_blank" rel="noopener"><div class="card-media"><img src="assets/blog-fallback.svg" alt="" loading="lazy"></div>
         <div class="card-body"><div class="card-meta"><span class="tag">Blogger</span><span class="card-date">2026.06.15</span></div>
-        <h3 class="card-title">AIは嘘をつく。でも本当に危険なのはそこじゃない。</h3><span class="arrow">読む →</span></div></a><a class="card" href="https://waku-take-a.blogspot.com/2026/05/knowledge-cutoff-20260514.html" target="_blank" rel="noopener"><div class="card-media card-media--fallback"><span>Blogger</span></div>
+        <h3 class="card-title">AIは嘘をつく。でも本当に危険なのはそこじゃない。</h3></div></a><a class="card" href="https://waku-take-a.blogspot.com/2026/05/knowledge-cutoff-20260514.html" target="_blank" rel="noopener"><div class="card-media"><img src="assets/blog-fallback.svg" alt="" loading="lazy"></div>
         <div class="card-body"><div class="card-meta"><span class="tag">Blogger</span><span class="card-date">2026.05.14</span></div>
-        <h3 class="card-title">ナレッジカットオフ-2026/05/14</h3><span class="arrow">読む →</span></div></a><a class="card" href="https://waku-take-a.blogspot.com/2026/05/streamlit-on-termux-001.html" target="_blank" rel="noopener"><div class="card-media card-media--fallback"><span>Blogger</span></div>
+        <h3 class="card-title">ナレッジカットオフ-2026/05/14</h3></div></a><a class="card" href="https://waku-take-a.blogspot.com/2026/05/streamlit-on-termux-001.html" target="_blank" rel="noopener"><div class="card-media"><img src="assets/blog-fallback.svg" alt="" loading="lazy"></div>
         <div class="card-body"><div class="card-meta"><span class="tag">Blogger</span><span class="card-date">2026.05.10</span></div>
-        <h3 class="card-title">Termux上でStreamlitを動作させてみた</h3><span class="arrow">読む →</span></div></a></div>
-    <p class="note">一部のカードはキャッシュから表示しています</p>
+        <h3 class="card-title">Termux上でStreamlitを動作させてみた</h3></div></a></div>
+    
+  </section>
+
+  <section class="section" id="software">
+    <div class="section-head"><span class="label">SOFTWARE</span><h2>作成したソフト</h2></div>
+    <div class="bento">
+      <a class="proj proj--big" href="https://github.com/WAKU-TAKE-A/IJToolsUsingOpenCV" target="_blank" rel="noopener" data-search="ijtoolsusingopencv imagej plugins using opencv java">
+        <div class="proj-head"><img class="proj-icon" src="./assets/proj-ijtoolsusingopencv.svg" alt=""><div class="proj-headtext"><div class="proj-top"><span class="tag">OSS</span><span class="proj-meta">Java · ★ 3 · 更新 2026-11-09</span></div>
+        <h3>IJToolsUsingOpenCV</h3></div></div><p>ImageJ plugins using OpenCV</p></a><a class="proj proj--big" href="https://github.com/WAKU-TAKE-A/IJToolsUsingOnnxruntime" target="_blank" rel="noopener" data-search="ijtoolsusingonnxruntime onnx runtime を推論エンジンとした yolo 物体検出・ポーズ推定・画像分類対応の imagej プラグイン群 java">
+        <div class="proj-head"><img class="proj-icon" src="./assets/proj-ijtoolsusingonnxruntime.svg" alt=""><div class="proj-headtext"><div class="proj-top"><span class="tag">OSS</span><span class="proj-meta">Java · ★ 0 · 更新 2026-11-09</span></div>
+        <h3>IJToolsUsingOnnxruntime</h3></div></div><p>ONNX Runtime を推論エンジンとした YOLO 物体検出・ポーズ推定・画像分類対応の ImageJ プラグイン群</p></a><a class="proj" href="https://github.com/WAKU-TAKE-A/adoc-pptx-compiler" target="_blank" rel="noopener" data-search="adoc-pptx-compiler asciidoc 文書を、編集可能な powerpoint ファイルにコンパイルするツール python">
+        <div class="proj-head"><img class="proj-icon" src="./assets/proj-adoc-pptx-compiler.svg" alt=""><div class="proj-headtext"><div class="proj-top"><span class="tag">OSS</span><span class="proj-meta">Python · ★ 0 · 更新 2026-11-11</span></div>
+        <h3>adoc-pptx-compiler</h3></div></div><p>AsciiDoc 文書を、編集可能な PowerPoint ファイルにコンパイルするツール</p></a><a class="proj" href="https://github.com/WAKU-TAKE-A/local-perspective-correction" target="_blank" rel="noopener" data-search="local-perspective-correction 画像上の局所分解能を用いた平面透視補正 python">
+        <div class="proj-head"><img class="proj-icon" src="./assets/proj-local-perspective-correction.svg" alt=""><div class="proj-headtext"><div class="proj-top"><span class="tag">OSS</span><span class="proj-meta">Python · ★ 0 · 更新 2026-11-13</span></div>
+        <h3>local-perspective-correction</h3></div></div><p>画像上の局所分解能を用いた平面透視補正</p></a><a class="proj" href="https://github.com/WAKU-TAKE-A/axis-vapix-configurator" target="_blank" rel="noopener" data-search="axis-vapix-configurator axis ネットワークカメラへ vapix で共通設定を一括適用するツール（hz・ip・パスワード・ntp/マニュアル時刻・初期化）。別サブネットのカメラへは一時 ip で到達する。 python">
+        <div class="proj-head"><img class="proj-icon" src="./assets/proj-axis-vapix-configurator.svg" alt=""><div class="proj-headtext"><div class="proj-top"><span class="tag">OSS</span><span class="proj-meta">Python · ★ 0 · 更新 2026-11-21</span></div>
+        <h3>axis-vapix-configurator</h3></div></div><p>Axis ネットワークカメラへ VAPIX で共通設定を一括適用するツール（Hz・IP・パスワード・NTP/マニュアル時刻・初期化）。別サブネットのカメラへは一時 IP で到達する。</p></a><a class="proj" href="https://github.com/WAKU-TAKE-A/md-pptx-injector" target="_blank" rel="noopener" data-search="md-pptx-injector markdown to powerpoint converter with template support, custom layouts, and advanced formatting. python">
+        <div class="proj-head"><img class="proj-icon" src="./assets/proj-md-pptx-injector.svg" alt=""><div class="proj-headtext"><div class="proj-top"><span class="tag">OSS</span><span class="proj-meta">Python · ★ 0 · 更新 2026-10-17</span></div>
+        <h3>md-pptx-injector</h3></div></div><p>Markdown to PowerPoint converter with template support, custom layouts, and advanced formatting.</p></a>
+    </div>
   </section>
   
   <section class="section" id="movie">
@@ -97,14 +96,13 @@
       <span class="label">ABOUT THIS TRIAL</span>
       <h2>このページは自分のサイトの「玄関化」試作です</h2>
       <p>元のサイトには一切手を入れていません。試作はこのフォルダ（home_v2）の中だけにあります。本体は GitHub / 旧サイト / Blogger に置いたまま、ここはカードとリンクの入口に徹します。</p>
-      <p class="note">生成日: 2026-11-29 ／ noindex 設定 ／ Projectsの言語・★数・更新日は生成時に GitHub API から取得</p>
+      <p class="note">生成日: 2026-11-30 ／ noindex 設定 ／ ソフトの言語・★数・更新日は生成時に GitHub API から取得</p>
     </div>
   </section>
 </main>
 
 <footer>
   <span>© 2026 WAKU-TAKE-A</span>
-  <nav><a href="https://github.com/WAKU-TAKE-A" target="_blank" rel="noopener">GitHub</a><a href="https://waku-take-a.blogspot.com/" target="_blank" rel="noopener">Blogger</a><a href="../index.html">旧サイト</a></nav>
 </footer>
 <script>
 const q = document.getElementById('q');

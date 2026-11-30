@@ -1,1 +1,105 @@
-{"feeds":[{"home":"https://waku-take-a.blogspot.com/","latest_count":3,"platform":"Blogger","type":"rss","url":"https://waku-take-a.blogspot.com/feeds/posts/default?alt=rss&max-results=30"}],"manual_cards":[{"image":"https://i.ytimg.com/vi/m44wrWNSZao/hqdefault.jpg","note":"IJToolsUsingOpenCV プラグインで、ImageJ 上で OpenCV の特徴検出を試す動画。","platform":"YouTube","title":"[ImageJ] Let's try the feature extraction on ImageJ.","url":"https://youtu.be/m44wrWNSZao"}],"projects":[{"desc":"ImageJ plugins using OpenCV","featured":true,"repo":"IJToolsUsingOpenCV"},{"desc":"ONNX Runtime を推論エンジンとした YOLO 物体検出・ポーズ推定・画像分類対応の ImageJ プラグイン群","featured":true,"repo":"IJToolsUsingOnnxruntime"},{"desc":"AsciiDoc 文書を、編集可能な PowerPoint ファイルにコンパイルするツール","repo":"adoc-pptx-compiler"},{"desc":"画像上の局所分解能を用いた平面透視補正","repo":"local-perspective-correction"},{"desc":"Axis ネットワークカメラへ VAPIX で共通設定を一括適用するツール","repo":"axis-vapix-configurator"},{"desc":"Markdown to PowerPoint converter with template support","repo":"md-pptx-injector"}],"site":{"blog_url":"https://waku-take-a.blogspot.com/","github_url":"https://github.com/WAKU-TAKE-A","hero_en":"BUILD. MEASURE. SHARE.","hero_jp":"作ったものと、調べたことの玄関。","hero_lead":"ImageJプラグインを中心としたOSS、仕事で見返すTips、たまに書くブログ。置き場所はGitHubと旧サイトとブログに分かれているので、入口だけをここにまとめます。","name":"WAKU-TAKE-A","old_site_note":"試作中は現在のトップ（../index.html）を指します。昇格時は ./wiki.html に差し替えます。","old_site_url":"../index.html","test_label":"HOME V2 - TRIAL"},"workbench":[{"desc":"プラグインの使い方と検証メモ","tag":"ImageJ","title":"ImageJ / OpenCV"},{"desc":"ビルド、配布、ハマりどころ","tag":"Java","title":"Java / プラグイン開発"},{"desc":"venv、バッチ、ツールの導入手順","tag":"Python","title":"Python / 環境構築"},{"desc":"解析の手順と再利用コード","tag":"R","title":"R / 統計解析"},{"desc":"会社でそのまま見返す手順書","tag":"Windows","title":"Windows / 仕事Tips"},{"desc":"MQTT、カメラ、リモート接続まわり","tag":"Infra","title":"サーバ / ネットワーク"}]}
+{
+ "feeds": [
+  {
+   "home": "https://waku-take-a.blogspot.com/",
+   "latest_count": 3,
+   "platform": "Blogger",
+   "type": "rss",
+   "url": "https://waku-take-a.blogspot.com/feeds/posts/default?alt=rss&max-results=30"
+  }
+ ],
+ "manual_cards": [
+  {
+   "image": "https://i.ytimg.com/vi/m44wrWNSZao/hqdefault.jpg",
+   "note": "IJToolsUsingOpenCV プラグインで、ImageJ 上で OpenCV の特徴検出を試す動画。",
+   "platform": "YouTube",
+   "title": "[ImageJ] Let's try the feature extraction on ImageJ.",
+   "url": "https://youtu.be/m44wrWNSZao"
+  }
+ ],
+ "projects": [
+  {
+   "desc": "ImageJ plugins using OpenCV",
+   "featured": true,
+   "repo": "IJToolsUsingOpenCV",
+   "icon": "assets/proj-ijtoolsusingopencv.svg"
+  },
+  {
+   "desc": "ONNX Runtime を推論エンジンとした YOLO 物体検出・ポーズ推定・画像分類対応の ImageJ プラグイン群",
+   "featured": true,
+   "repo": "IJToolsUsingOnnxruntime",
+   "icon": "assets/proj-ijtoolsusingonnxruntime.svg"
+  },
+  {
+   "desc": "AsciiDoc 文書を、編集可能な PowerPoint ファイルにコンパイルするツール",
+   "repo": "adoc-pptx-compiler",
+   "icon": "assets/proj-adoc-pptx-compiler.svg"
+  },
+  {
+   "desc": "画像上の局所分解能を用いた平面透視補正",
+   "repo": "local-perspective-correction",
+   "icon": "assets/proj-local-perspective-correction.svg"
+  },
+  {
+   "desc": "Axis ネットワークカメラへ VAPIX で共通設定を一括適用するツール",
+   "repo": "axis-vapix-configurator",
+   "icon": "assets/proj-axis-vapix-configurator.svg"
+  },
+  {
+   "desc": "Markdown to PowerPoint converter with template support",
+   "repo": "md-pptx-injector",
+   "icon": "assets/proj-md-pptx-injector.svg"
+  }
+ ],
+ "site": {
+  "blog_url": "https://waku-take-a.blogspot.com/",
+  "github_url": "https://github.com/WAKU-TAKE-A",
+  "hero_en": "BUILD. MEASURE. SHARE.",
+  "hero_jp": "作ったものと、調べたことの玄関。",
+  "hero_lead": "ImageJプラグインを中心としたOSS、仕事で見返すTips、たまに書くブログ。置き場所はGitHubと旧サイトとブログに分かれているので、入口だけをここにまとめます。",
+  "name": "WAKU-TAKE-A",
+  "old_site_note": "試作中は現在のトップ（../index.html）を指します。昇格時は ./wiki.html に差し替えます。",
+  "old_site_url": "../index.html",
+  "test_label": "HOME V2 - TRIAL",
+  "blog_fallback_image": "assets/blog-fallback.svg",
+  "blog_image_overrides": {}
+ },
+ "workbench": [
+  {
+   "desc": "プラグインの使い方と検証メモ",
+   "icon": "assets/wb-imagej.svg",
+   "tag": "ImageJ",
+   "title": "ImageJ / OpenCV"
+  },
+  {
+   "desc": "ビルド、配布、ハマりどころ",
+   "icon": "assets/wb-java.svg",
+   "tag": "Java",
+   "title": "Java / プラグイン開発"
+  },
+  {
+   "desc": "venv、バッチ、ツールの導入手順",
+   "icon": "assets/wb-python.svg",
+   "tag": "Python",
+   "title": "Python / 環境構築"
+  },
+  {
+   "desc": "解析の手順と再利用コード",
+   "icon": "assets/wb-r.svg",
+   "tag": "R",
+   "title": "R / 統計解析"
+  },
+  {
+   "desc": "会社でそのまま見返す手順書",
+   "icon": "assets/wb-windows.svg",
+   "tag": "Windows",
+   "title": "Windows / 仕事Tips"
+  },
+  {
+   "desc": "MQTT、カメラ、リモート接続まわり",
+   "icon": "assets/wb-infra.svg",
+   "tag": "Infra",
+   "title": "サーバ / ネットワーク"
+  }
+ ]
+}

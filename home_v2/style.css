@@ -33,6 +33,9 @@ main{max-width:var(--max);margin:0 auto;padding:0 1.2rem}
 .proj,.wb{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.2rem}
 .proj:hover,.wb:hover{border-color:var(--accent);background:var(--surface2)}
 .proj--big{grid-column:span 1}
+.proj-head{display:flex;gap:.9rem;align-items:flex-start}
+.proj-icon{width:64px;height:64px;border-radius:14px;flex:none}
+.proj-headtext{flex:1;min-width:0}
 .proj h3,.wb h3{margin:.45rem 0 .3rem;font-size:1.12rem;word-break:break-all}
 .proj p,.wb p{margin:.2rem 0 .7rem;color:var(--muted);font-size:.94rem}
 .proj-top{display:flex;justify-content:space-between;gap:.6rem;align-items:center}
