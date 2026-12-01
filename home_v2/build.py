@@ -186,6 +186,14 @@ def main():
   </section>
   {movie_section}
 
+  <section class="section" id="origin">
+    <div class="info origin">
+      <span class="label">ORIGIN</span>
+      <h2>{esc(site.get('origin_title',''))}</h2>
+      {"".join(f"<p>{esc(t)}</p>" for t in site.get('origin_paras', []))}
+    </div>
+  </section>
+
   <section class="section" id="about">
     <div class="info">
       <span class="label">ABOUT THIS TRIAL</span>

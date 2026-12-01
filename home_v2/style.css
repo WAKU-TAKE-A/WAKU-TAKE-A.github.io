@@ -74,3 +74,5 @@ footer a{text-decoration:none}
   .header nav{display:none}
   .hero{padding-top:2.6rem}
 }
+.origin{border-left:6px solid var(--accent)}
+.origin p{max-width:44rem}

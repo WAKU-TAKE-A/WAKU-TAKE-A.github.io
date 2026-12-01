@@ -60,15 +60,20 @@
  "site": {
   "blog_url": "https://waku-take-a.blogspot.com/",
   "github_url": "https://github.com/WAKU-TAKE-A",
-  "hero_en": "BUILD. MEASURE. SHARE.",
-  "hero_jp": "作ったものと、調べたことの玄関。",
-  "hero_lead": "ImageJプラグインを中心としたOSS、仕事で見返すTips、たまに書くブログ。置き場所はGitHubと旧サイトとブログに分かれているので、入口だけをここにまとめます。",
+  "hero_en": "FROM USER TO MAKER.",
+  "hero_jp": "使うだけだったオンラインソフトを、今度は作って、伝える。",
+  "hero_lead": "大学の頃、株式会社ベクターがオンラインソフトのサイトを開設した頃から、オンラインソフトは「使うもの」でした。ずっと使うだけだったのですが、もっと関わりたくなりました。使う際の自分なりのポイントは本サイトとBloggerで、自分で作成したソフトはGitHubで発信していきます。ここは、その玄関です。",
   "name": "WAKU-TAKE-A",
   "old_site_note": "試作中は現在のトップ（../index.html）を指します。昇格時は ./wiki.html に差し替えます。",
   "old_site_url": "../index.html",
   "test_label": "HOME V2 - TRIAL",
   "blog_fallback_image": "assets/blog-fallback.svg",
-  "blog_image_overrides": {}
+  "blog_image_overrides": {},
+  "origin_title": "使う側から、作って伝える側へ。",
+  "origin_paras": [
+   "「オンラインソフトウェア」を使い始めたのは大学の頃です。今の株式会社ベクターがオンラインソフトのサイトを開設した頃で、以来ずっと、誰かが作ってくれたソフトの恩恵を受けてきました。",
+   "使うだけだった年月を経て、今度は自分も関わる側へ。オンラインソフトを使う際の自分なりのポイントは本サイトやBloggerで、自分で作成したソフトはGitHubで発信していきます。"
+  ]
  },
  "workbench": [
   {
