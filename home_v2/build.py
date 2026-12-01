@@ -75,6 +75,7 @@ def main():
             used_cache = True
         info["featured"] = bool(p.get("featured"))
         info["icon"] = p.get("icon", "")
+        info["bg"] = p.get("bg", "")
         projects.append(info)
 
     latest = []
@@ -95,10 +96,10 @@ def main():
     def project_html(p):
         cls = "proj proj--big" if p["featured"] else "proj"
         meta = " · ".join(x for x in [esc(p["lang"]), f"★ {p['stars']}" if p["stars"] != "" else "", f"更新 {esc(p['updated'])}" if p["updated"] else ""] if x)
-        icon = f'<img class="proj-icon" src="./{esc(p["icon"])}" alt="">' if p.get("icon") else ""
+        bg = f'<div class="proj-bg" style="background-image:url(\'./{esc(p["bg"])}\')"></div>' if p.get("bg") else ""
         return f"""<a class="{cls}" href="{esc(p['url'])}" target="_blank" rel="noopener" data-search="{esc((p['name']+' '+p['desc']+' '+p['lang']).lower())}">
-        <div class="proj-head">{icon}<div class="proj-headtext"><div class="proj-top"><span class="tag">OSS</span><span class="proj-meta">{meta}</span></div>
-        <h3>{esc(p['name'])}</h3></div></div><p>{esc(p['desc'])}</p></a>"""
+        {bg}<div class="proj-body"><div class="proj-top"><span class="tag">OSS</span><span class="proj-meta">{meta}</span></div>
+        <h3>{esc(p['name'])}</h3><p>{esc(p['desc'])}</p></div></a>"""
 
     def wb_html(w):
         icon = f'<img class="proj-icon" src="./{esc(w["icon"])}" alt="">' if w.get("icon") else ""

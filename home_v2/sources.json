@@ -22,33 +22,39 @@
    "desc": "ImageJ plugins using OpenCV",
    "featured": true,
    "repo": "IJToolsUsingOpenCV",
-   "icon": "assets/proj-ijtoolsusingopencv.svg"
+   "icon": "assets/proj-ijtoolsusingopencv.svg",
+   "bg": "assets/proj-bg-ijtoolsusingopencv.svg"
   },
   {
    "desc": "ONNX Runtime を推論エンジンとした YOLO 物体検出・ポーズ推定・画像分類対応の ImageJ プラグイン群",
    "featured": true,
    "repo": "IJToolsUsingOnnxruntime",
-   "icon": "assets/proj-ijtoolsusingonnxruntime.svg"
+   "icon": "assets/proj-ijtoolsusingonnxruntime.svg",
+   "bg": "assets/proj-bg-ijtoolsusingonnxruntime.svg"
   },
   {
    "desc": "AsciiDoc 文書を、編集可能な PowerPoint ファイルにコンパイルするツール",
    "repo": "adoc-pptx-compiler",
-   "icon": "assets/proj-adoc-pptx-compiler.svg"
+   "icon": "assets/proj-adoc-pptx-compiler.svg",
+   "bg": "assets/proj-bg-adoc-pptx-compiler.svg"
   },
   {
    "desc": "画像上の局所分解能を用いた平面透視補正",
    "repo": "local-perspective-correction",
-   "icon": "assets/proj-local-perspective-correction.svg"
+   "icon": "assets/proj-local-perspective-correction.svg",
+   "bg": "assets/proj-bg-local-perspective-correction.svg"
   },
   {
    "desc": "Axis ネットワークカメラへ VAPIX で共通設定を一括適用するツール",
    "repo": "axis-vapix-configurator",
-   "icon": "assets/proj-axis-vapix-configurator.svg"
+   "icon": "assets/proj-axis-vapix-configurator.svg",
+   "bg": "assets/proj-bg-axis-vapix-configurator.svg"
   },
   {
    "desc": "Markdown to PowerPoint converter with template support",
    "repo": "md-pptx-injector",
-   "icon": "assets/proj-md-pptx-injector.svg"
+   "icon": "assets/proj-md-pptx-injector.svg",
+   "bg": "assets/proj-bg-md-pptx-injector.svg"
   }
  ],
  "site": {

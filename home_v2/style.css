@@ -1,13 +1,14 @@
 :root{
-  --bg:#0d1117; --surface:#161b22; --surface2:#1c2330; --text:#e6edf3; --muted:#9aa7b4;
-  --border:#2b3546; --accent:#f0883e; --accent2:#3fb950; --on-accent:#16100a;
+  --bg:#f2f7fc; --surface:#ffffff; --surface2:#e8f1f9; --text:#12283f; --muted:#55708c;
+  --border:#c9dcee; --accent:#1668c4; --accent2:#0284c7; --on-accent:#ffffff;
+  --shadow:0 1px 5px rgba(18,40,63,.07);
   --radius:14px; --max:1080px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",system-ui,sans-serif;line-height:1.7}
 a{color:inherit}
-.header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 1.2rem;background:rgba(13,17,23,.92);border-bottom:1px solid var(--border);backdrop-filter:blur(6px)}
+.header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 1.2rem;background:rgba(255,255,255,.93);border-bottom:1px solid var(--border);backdrop-filter:blur(6px)}
 .brand{display:flex;align-items:center;gap:.55rem;text-decoration:none;font-weight:700;letter-spacing:.04em}
 .brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--accent);color:var(--on-accent);font-weight:800}
 .badge{font-size:.68rem;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:.05rem .5rem}
@@ -30,7 +31,10 @@ main{max-width:var(--max);margin:0 auto;padding:0 1.2rem}
 .section-head h2{margin:.1rem 0 1rem;font-size:1.55rem}
 .section-lead{color:var(--muted);max-width:44rem}
 .bento{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
-.proj,.wb{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.2rem}
+.proj,.wb{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.2rem;box-shadow:var(--shadow)}
+.proj{padding:0;overflow:hidden}
+.proj-bg{height:168px;background-size:cover;background-position:center;background-color:var(--surface2)}
+.proj-body{padding:1rem 1.2rem 1.1rem}
 .proj:hover,.wb:hover{border-color:var(--accent);background:var(--surface2)}
 .proj--big{grid-column:span 1}
 .proj-head{display:flex;gap:.9rem;align-items:flex-start}
@@ -44,7 +48,7 @@ main{max-width:var(--max);margin:0 auto;padding:0 1.2rem}
 .tag--alt{color:var(--accent);border-color:var(--accent)}
 .arrow{color:var(--accent);font-weight:600;font-size:.9rem}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.card{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.card{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 .card:hover{border-color:var(--accent)}
 .card-media{aspect-ratio:16/9;background:var(--surface2);display:grid;place-items:center;color:var(--muted);overflow:hidden}
 .card-media img{width:100%;height:100%;object-fit:cover}
@@ -52,7 +56,7 @@ main{max-width:var(--max);margin:0 auto;padding:0 1.2rem}
 .card-meta{display:flex;gap:.7rem;align-items:center}
 .card-date{color:var(--muted);font-size:.82rem}
 .card-title{font-size:1rem;margin:.5rem 0 .6rem;line-height:1.55}
-.movie{display:grid;grid-template-columns:1.2fr 1fr;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.movie{display:grid;grid-template-columns:1.2fr 1fr;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 .movie-media{position:relative;display:block}
 .movie-media img{width:100%;height:100%;object-fit:cover;display:block}
 .play{position:absolute;inset:0;display:grid;place-items:center;font-size:2.4rem;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7)}
