@@ -80,56 +80,56 @@
   {
    "title": "ImageJ",
    "tag": "ImageJ",
-   "desc": "導入と使い方から、マクロの作り方・デバッグ、NetBeansでのプラグイン開発、OpenCV連携まで。自分のプラグイン開発の土台になっているカテゴリです。",
+   "desc": "自由に使える画像処理・解析をGUI上で行うツール。導入からマクロ、プラグイン開発、OpenCV連携などのメモ",
    "page": "ImageJ.html",
    "banner": "logo_ImageJ.gif"
   },
   {
    "title": "TiddlyWiki",
    "tag": "TiddlyWiki",
-   "desc": "導入、記法、保存方法から、Node.js上で静的サイトを生成する方法まで。このサイト自体もTiddlyWikiで作られています。",
+   "desc": "個人用Wikiツール。導入、記法、静的サイト生成などのメモ",
    "page": "TiddlyWiki.html",
    "banner": "powerd_by_tiddlywiki.gif"
   },
   {
    "title": "統計解析R",
    "tag": "R",
-   "desc": "Rの始め方、パッケージ作成スクリプト、Rcpp入門、Jupyter（IRkernel）の導入など、解析環境づくりのメモです。",
+   "desc": "統計解析のための言語と環境。環境づくり、パッケージ作成などのメモ",
    "page": "R.html",
    "banner": "logo_R.gif"
   },
   {
    "title": "IronPython",
    "tag": "IronPython",
-   "desc": "インストールの注意点から、C#ライブラリの利用、OpenCVSharp、WPFによるGUIまで。.NETの世界をPythonの記法で扱うためのメモです。",
+   "desc": ".NET上で動くPython。C#ライブラリの利用、OpenCVSharp連携、WPFによるGUI作成などのメモ",
    "page": "IronPython.html",
    "banner": "logo_IronPython.png"
   },
   {
    "title": "App Inventor",
    "tag": "App Inventor",
-   "desc": "Hello Worldから、カメラ画像の取得、HTTP通信、PythonやNode-REDとの連携まで。ブロックで組むAndroidアプリ開発のメモです。",
+   "desc": "ブロックを組んでAndroidアプリを作る開発環境。カメラアプリ、Python／Node-RED連携などのメモ",
    "page": "AppInventor.html",
    "banner": "logo_AppInv.png"
   },
   {
    "title": "Node-RED",
    "tag": "Node-RED",
-   "desc": "インストールと基本から、HTTPサーバ、画像処理、MQTT・PLC連携、機械学習まで。機器とサービスをつなぐフローのメモです。",
+   "desc": "機器やサービスに相当するノードを線でつないで処理をビジュアルに作成するツール。導入、デバイス連携、ダッシュボード作成などのメモ",
    "page": "Node-RED.html",
    "banner": "logo_Node-RED.gif"
   },
   {
    "title": "AsciiDoc",
    "tag": "AsciiDoc",
-   "desc": "軽量マークアップ言語の比較、VS Codeでの編集、asciidoctor-pdfによるPDF出力（フォントや文字色）まで。文書作成まわりのメモです。",
+   "desc": "美しい文書を書くための軽量マークアップ言語。導入、編集方法、PDF出力などのメモ",
    "page": "AsciiDoc.html",
    "banner": "asciidoc.gif"
   },
   {
    "title": "プログラミング",
    "tag": "Programming",
-   "desc": "C#からC++関数を呼ぶ方法、Python＋pypylonでの産業用カメラ制御、TOF距離センサー、Dear PyGuiなど、言語をまたぐ実装メモです。",
+   "desc": "言語をまたぐ実装のメモ。C#／C++連携、Pythonでのカメラ制御、Dear PyGuiなど",
    "page": "Programming.html",
    "banner": "programming.gif"
   }

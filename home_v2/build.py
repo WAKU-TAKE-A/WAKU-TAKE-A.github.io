@@ -134,7 +134,7 @@ def main():
     <div class="section-head"><span class="label">MOVIE</span><h2>動画</h2></div>
     <div class="movie">
       <a class="movie-media" href="{esc(m['url'])}" target="_blank" rel="noopener"><img src="{esc(m.get('image',''))}" alt="" loading="lazy"><span class="play">▶</span></a>
-      <div class="movie-body"><span class="tag">YouTube</span><h3>{esc(m['title'])}</h3><p>{esc(m.get('note',''))}</p>
+      <div class="movie-body"><h3>{esc(m['title'])}</h3><p>{esc(m.get('note',''))}</p>
       <a class="btn" href="{esc(m['url'])}" target="_blank" rel="noopener">YouTubeで見る</a></div>
     </div>
   </section>"""
