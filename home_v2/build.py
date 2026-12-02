@@ -131,7 +131,7 @@ def main():
         m = movies[0]
         movie_section = f"""
   <section class="section" id="movie">
-    <div class="section-head"><span class="label">MOVIE</span><h2>動画</h2></div>
+    <div class="section-head"><h2>動画</h2></div>
     <div class="movie">
       <a class="movie-media" href="{esc(m['url'])}" target="_blank" rel="noopener"><img src="{esc(m.get('image',''))}" alt="" loading="lazy"><span class="play">▶</span></a>
       <div class="movie-body"><h3>{esc(m['title'])}</h3><p>{esc(m.get('note',''))}</p>
@@ -158,7 +158,6 @@ def main():
 </header>
 
 <section class="hero" id="top">
-  <p class="label">ONLINE SOFTWARE</p>
   <h1>{esc(site['hero_en'])}</h1>
   <p class="hero-jp">{esc(site['hero_jp'])}</p>
   <p class="lead">{esc(site['hero_lead'])}</p>
@@ -175,20 +174,20 @@ def main():
 
 <main>
   <section class="section" id="articles">
-    <div class="section-head"><span class="label">TIPS</span><h2>OSSのTIPS</h2></div>
+    <div class="section-head"><h2>OSSのTIPS</h2></div>
     <div class="bento bento--wb">
       {"".join(wb_html(w) for w in cfg.get("workbench", []))}
     </div>
   </section>
 
   <section class="section" id="writing">
-    <div class="section-head"><span class="label">BLOGGER</span><h2>ブログ</h2></div>
+    <div class="section-head"><h2>ブログ</h2></div>
     <div class="cards">{"".join(card_html(c) for c in latest) or "<p>記事を取得できませんでした。</p>"}</div>
     {note}
   </section>
 
   <section class="section" id="software">
-    <div class="section-head"><span class="label">SOFTWARE</span><h2>作成したソフト</h2></div>
+    <div class="section-head"><h2>作成したソフト</h2></div>
     <div class="bento">
       {"".join(project_html(p) for p in projects)}
     </div>
@@ -197,7 +196,7 @@ def main():
 
   <section class="section" id="origin">
     <div class="info origin">
-      <span class="label">ORIGIN</span>
+      
       <h2>{esc(site.get('origin_title',''))}</h2>
       {"".join(f"<p>{esc(t)}</p>" for t in site.get('origin_paras', []))}
     </div>
