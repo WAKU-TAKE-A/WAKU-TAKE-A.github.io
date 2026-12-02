@@ -154,11 +154,11 @@ def main():
 <body>
 <header class="header">
   <a class="brand" href="#top"><span class="brand-mark">W</span><span>{esc(site['name'])}</span><span class="badge">{esc(site['test_label'])}</span></a>
-  <nav><a href="#articles">記事</a><a href="#writing">ブログ</a><a href="#software">作成したソフト</a><a href="#about">About</a></nav>
+  <nav><a href="#articles">記事</a><a href="#writing">ブログ</a><a href="#software">作成したソフト</a><a href="#origin">初心</a></nav>
 </header>
 
 <section class="hero" id="top">
-  <p class="label">PERSONAL ENTRANCE</p>
+  <p class="label">ONLINE SOFTWARE</p>
   <h1>{esc(site['hero_en'])}</h1>
   <p class="hero-jp">{esc(site['hero_jp'])}</p>
   <p class="lead">{esc(site['hero_lead'])}</p>
@@ -176,7 +176,7 @@ def main():
 <main>
   <section class="section" id="articles">
     <div class="section-head"><span class="label">ARTICLES</span><h2>記事 — OSSと仕事Tips</h2></div>
-    <p class="section-lead">記事の実体は旧サイトにあります。ここは入口だけです。昇格後は旧サイトが <strong>wiki.html</strong> になり、この欄から直リンクします。</p>
+    <p class="section-lead">仕事で見返すTipsと、OSSまわりの記事です。実体は旧サイトにあり、カテゴリごとにリンクしています。</p>
     <div class="bento bento--wb">
       {"".join(wb_html(w) for w in cfg.get("workbench", []))}
     </div>
@@ -204,14 +204,6 @@ def main():
     </div>
   </section>
 
-  <section class="section" id="about">
-    <div class="info">
-      <span class="label">ABOUT THIS TRIAL</span>
-      <h2>このページは自分のサイトの「玄関化」試作です</h2>
-      <p>元のサイトには一切手を入れていません。試作はこのフォルダ（home_v2）の中だけにあります。本体は GitHub / 旧サイト / Blogger に置いたまま、ここはカードとリンクの入口に徹します。</p>
-      <p class="note">生成日: {generated} ／ noindex 設定 ／ ソフトの言語・★数・更新日は生成時に GitHub API から取得</p>
-    </div>
-  </section>
 </main>
 
 <footer>
