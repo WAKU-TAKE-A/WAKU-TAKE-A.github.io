@@ -63,7 +63,7 @@
   "hero_en": "FROM USER TO MAKER.",
   "hero_jp": "使うだけだったオンラインソフトを、今度は作って、伝える。",
   "hero_lead": "大学の頃、株式会社ベクターがオンラインソフトのサイトを開設した頃から、オンラインソフトは「使うもの」でした。ずっと使うだけだったのですが、もっと関わりたくなりました。使う際の自分なりのポイントは本サイトとBloggerで、自分で作成したソフトはGitHubで発信していきます。ここは、その玄関です。",
-  "name": "WAKU-TAKE-A",
+  "name": "WAKU-TAKE-A PROGRAM",
   "old_site_note": "試作中は現在のトップ（../index.html）を指します。昇格時は ./wiki.html に差し替えます。",
   "old_site_url": "../index.html",
   "test_label": "HOME V2 - TRIAL",
@@ -73,44 +73,65 @@
   "origin_paras": [
    "「オンラインソフトウェア」を使い始めたのは大学の頃です。今の株式会社ベクターがオンラインソフトのサイトを開設した頃で、以来ずっと、誰かが作ってくれたソフトの恩恵を受けてきました。",
    "使うだけだった年月を経て、今度は自分も関わる側へ。オンラインソフトを使う際の自分なりのポイントは本サイトやBloggerで、自分で作成したソフトはGitHubで発信していきます。"
-  ]
+  ],
+  "old_root": "../"
  },
  "workbench": [
   {
-   "desc": "プラグインの使い方と検証メモ",
-   "icon": "assets/wb-imagej.svg",
+   "title": "ImageJ",
    "tag": "ImageJ",
-   "title": "ImageJ / OpenCV"
+   "desc": "プラグインの使い方と検証メモ",
+   "page": "ImageJ.html",
+   "banner": "logo_ImageJ.gif"
   },
   {
-   "desc": "ビルド、配布、ハマりどころ",
-   "icon": "assets/wb-java.svg",
-   "tag": "Java",
-   "title": "Java / プラグイン開発"
+   "title": "TiddlyWiki",
+   "tag": "TiddlyWiki",
+   "desc": "このサイトの仕組みとカスタマイズ",
+   "page": "TiddlyWiki.html",
+   "banner": "powerd_by_tiddlywiki.gif"
   },
   {
-   "desc": "venv、バッチ、ツールの導入手順",
-   "icon": "assets/wb-python.svg",
-   "tag": "Python",
-   "title": "Python / 環境構築"
-  },
-  {
-   "desc": "解析の手順と再利用コード",
-   "icon": "assets/wb-r.svg",
+   "title": "統計解析R",
    "tag": "R",
-   "title": "R / 統計解析"
+   "desc": "統計解析の手順と再利用コード",
+   "page": "R.html",
+   "banner": "logo_R.gif"
   },
   {
-   "desc": "会社でそのまま見返す手順書",
-   "icon": "assets/wb-windows.svg",
-   "tag": "Windows",
-   "title": "Windows / 仕事Tips"
+   "title": "IronPython",
+   "tag": "IronPython",
+   "desc": ".NET連携とスクリプトのメモ",
+   "page": "IronPython.html",
+   "banner": "logo_IronPython.png"
   },
   {
-   "desc": "MQTT、カメラ、リモート接続まわり",
-   "icon": "assets/wb-infra.svg",
-   "tag": "Infra",
-   "title": "サーバ / ネットワーク"
+   "title": "App Inventor",
+   "tag": "App Inventor",
+   "desc": "Androidアプリ作成のメモ",
+   "page": "AppInventor.html",
+   "banner": "logo_AppInv.png"
+  },
+  {
+   "title": "Node-RED",
+   "tag": "Node-RED",
+   "desc": "フロー作成と機器連携のメモ",
+   "page": "Node-RED.html",
+   "banner": "logo_Node-RED.gif"
+  },
+  {
+   "title": "AsciiDoc",
+   "tag": "AsciiDoc",
+   "desc": "文書作成と変換のメモ",
+   "page": "AsciiDoc.html",
+   "banner": "asciidoc.gif"
+  },
+  {
+   "title": "プログラミング",
+   "tag": "Programming",
+   "desc": "言語まわりの汎用メモ",
+   "page": "Programming.html",
+   "banner": "programming.gif"
   }
  ]
 }

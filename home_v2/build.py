@@ -102,10 +102,11 @@ def main():
         <h3>{esc(p['name'])}</h3><p>{esc(p['desc'])}</p></div></a>"""
 
     def wb_html(w):
-        icon = f'<img class="proj-icon" src="./{esc(w["icon"])}" alt="">' if w.get("icon") else ""
-        return f"""<a class="wb" href="{esc(site['old_site_url'])}" data-search="{esc((w['title']+' '+w['desc']+' '+w['tag']).lower())}">
-        <div class="proj-head">{icon}<div class="proj-headtext"><div class="proj-top"><span class="tag tag--alt">{esc(w['tag'])}</span></div>
-        <h3>{esc(w['title'])}</h3></div></div><p>{esc(w['desc'])}</p></a>"""
+        banner = f'<div class="wb-banner"><img src="{esc(site.get('old_root', '../') + w["banner"])}" alt=""></div>' if w.get("banner") else ""
+        href = esc(site.get('old_root', '../') + w['page']) if w.get('page') else esc(site['old_site_url'])
+        return f"""<a class="wb" href="{href}" data-search="{esc((w['title']+' '+w['desc']+' '+w['tag']).lower())}">
+        {banner}<div class="wb-body"><div class="proj-top"><span class="tag tag--alt">{esc(w['tag'])}</span></div>
+        <h3>{esc(w['title'])}</h3><p>{esc(w['desc'])}</p></div></a>"""
 
     def card_html(c):
         img = c.get("image") or site.get("blog_fallback_image", "")
