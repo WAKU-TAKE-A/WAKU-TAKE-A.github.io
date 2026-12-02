@@ -114,7 +114,7 @@ def main():
             banner = f'<div class="wb-banner"><img src="{_src}" alt=""></div>'
         href = esc(site.get('old_root', '../') + w['page']) if w.get('page') else esc(site['old_site_url'])
         return f"""<a class="wb" href="{href}" data-search="{esc((w['title']+' '+w['desc']+' '+w['tag']).lower())}">
-        {banner}<div class="wb-body"><div class="proj-top"><span class="tag tag--alt">{esc(w['tag'])}</span></div>
+        {banner}<div class="wb-body">
         <h3>{esc(w['title'])}</h3><p>{esc(w['desc'])}</p></div></a>"""
 
     def card_html(c):
@@ -175,7 +175,7 @@ def main():
 
 <main>
   <section class="section" id="articles">
-    <div class="section-head"><span class="label">ARTICLES</span><h2>記事 — OSSと仕事Tips</h2></div>
+    <div class="section-head"><span class="label">TIPS</span><h2>OSSのTIPS</h2></div>
     <p class="section-lead">仕事で見返すTipsと、OSSまわりの記事です。実体は旧サイトにあり、カテゴリごとにリンクしています。</p>
     <div class="bento bento--wb">
       {"".join(wb_html(w) for w in cfg.get("workbench", []))}
