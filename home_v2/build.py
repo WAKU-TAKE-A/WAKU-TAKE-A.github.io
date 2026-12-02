@@ -98,7 +98,7 @@ def main():
         meta = " · ".join(x for x in [esc(p["lang"]), f"★ {p['stars']}" if p["stars"] != "" else "", f"更新 {esc(p['updated'])}" if p["updated"] else ""] if x)
         bg = f'<div class="proj-bg" style="background-image:url(\'./{esc(p["bg"])}\')"></div>' if p.get("bg") else ""
         return f"""<a class="{cls}" href="{esc(p['url'])}" target="_blank" rel="noopener" data-search="{esc((p['name']+' '+p['desc']+' '+p['lang']).lower())}">
-        {bg}<div class="proj-body"><div class="proj-top"><span class="tag">OSS</span><span class="proj-meta">{meta}</span></div>
+        {bg}<div class="proj-body"><div class="proj-top"><span class="proj-meta">{meta}</span></div>
         <h3>{esc(p['name'])}</h3><p>{esc(p['desc'])}</p></div></a>"""
 
     def wb_html(w):
@@ -122,7 +122,7 @@ def main():
         media = f'<div class="card-media"><img src="{esc(img)}" alt="" loading="lazy"></div>' if img else ""
         date = f'<span class="card-date">{esc(c["date"])}</span>' if c.get("date") else ""
         return f"""<a class="card" href="{esc(c['url'])}" target="_blank" rel="noopener">{media}
-        <div class="card-body"><div class="card-meta"><span class="tag">{esc(c['platform'])}</span>{date}</div>
+        <div class="card-body"><div class="card-meta">{date}</div>
         <h3 class="card-title">{esc(c['title'])}</h3></div></a>"""
 
     movies = [c for c in cfg.get("manual_cards", []) if c["platform"] == "YouTube"]
@@ -176,14 +176,13 @@ def main():
 <main>
   <section class="section" id="articles">
     <div class="section-head"><span class="label">TIPS</span><h2>OSSのTIPS</h2></div>
-    <p class="section-lead">仕事で見返すTipsと、OSSまわりの記事です。実体は旧サイトにあり、カテゴリごとにリンクしています。</p>
     <div class="bento bento--wb">
       {"".join(wb_html(w) for w in cfg.get("workbench", []))}
     </div>
   </section>
 
   <section class="section" id="writing">
-    <div class="section-head"><span class="label">BLOGGER</span><h2>ブログ — 最新の記事</h2></div>
+    <div class="section-head"><span class="label">BLOGGER</span><h2>ブログ</h2></div>
     <div class="cards">{"".join(card_html(c) for c in latest) or "<p>記事を取得できませんでした。</p>"}</div>
     {note}
   </section>
