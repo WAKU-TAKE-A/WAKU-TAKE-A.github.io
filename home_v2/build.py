@@ -102,7 +102,16 @@ def main():
         <h3>{esc(p['name'])}</h3><p>{esc(p['desc'])}</p></div></a>"""
 
     def wb_html(w):
-        banner = f'<div class="wb-banner"><img src="{esc(site.get('old_root', '../') + w["banner"])}" alt=""></div>' if w.get("banner") else ""
+        banner = ""
+        if w.get("banner"):
+            import base64 as _b64, os as _os
+            _stem = _os.path.splitext(w["banner"])[0]
+            _jpg = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "assets", "banners", _stem + ".jpg")
+            if _os.path.exists(_jpg):
+                _src = "data:image/jpeg;base64," + _b64.b64encode(open(_jpg, "rb").read()).decode()
+            else:
+                _src = site.get('old_root', '../') + w["banner"]
+            banner = f'<div class="wb-banner"><img src="{_src}" alt=""></div>'
         href = esc(site.get('old_root', '../') + w['page']) if w.get('page') else esc(site['old_site_url'])
         return f"""<a class="wb" href="{href}" data-search="{esc((w['title']+' '+w['desc']+' '+w['tag']).lower())}">
         {banner}<div class="wb-body"><div class="proj-top"><span class="tag tag--alt">{esc(w['tag'])}</span></div>
