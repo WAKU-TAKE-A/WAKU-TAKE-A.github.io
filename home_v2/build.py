@@ -188,12 +188,13 @@ def main():
 
 <section class="hero" id="top">
   <h1>{esc(site['hero_en'])}</h1>
-  <p class="hero-jp">{esc(site['hero_jp'])}</p>
+  {('<p class="hero-jp">' + esc(site['hero_jp']) + '</p>') if site['hero_jp'] else ''}
   <p class="lead">{esc(site['hero_lead'])}</p>
   <div class="hero-actions">
-    <a class="btn btn--accent" href="#articles">記事を読む</a>
-    <a class="btn" href="{esc(site['blog_url'])}" target="_blank" rel="noopener">ブログ</a>
+    <a class="btn btn--accent" href="#articles">OSSのTIPS</a>
+    <a class="btn" href="#writing">ブログ</a>
     <a class="btn" href="#software">作成したソフト</a>
+    <a class="btn" href="./caution.html">注意点</a>
   </div>
   <div class="search">
     <input id="q" type="search" placeholder="このページ内のカードを検索（例: ImageJ、Python、PowerPoint）" aria-label="カード検索">
