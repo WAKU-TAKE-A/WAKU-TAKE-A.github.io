@@ -48,6 +48,21 @@ def fetch_feed(url):
     items.sort(key=lambda x: x["sort"], reverse=True)
     return items
 
+def fetch_popular(home_url):
+    req = urllib.request.Request(home_url, headers={"User-Agent": "home-v2-build/1.0"})
+    with urllib.request.urlopen(req, timeout=25) as r:
+        h = r.read().decode("utf-8", errors="replace")
+    idx = h.find("PopularPosts1")
+    if idx < 0: idx = h.find("widget PopularPosts")
+    if idx < 0: return []
+    seg = h[idx:idx + 15000]
+    out = []
+    for href, txt in re.findall(r"href=['\"](https://[^'\"]+/20\d\d/[^'\"]+)['\"][^>]*>([^<]{2,120})</a>", seg):
+        t = html.unescape(txt).strip()
+        if t and href not in [o["url"] for o in out]:
+            out.append({"title": t, "url": href})
+    return out
+
 def esc(s): return html.escape(s or "", quote=True)
 
 def main():
@@ -79,6 +94,7 @@ def main():
         projects.append(info)
 
     latest = []
+    popular = []
     for feed in cfg.get("feeds", []):
         key = feed["url"]
         try:
@@ -86,11 +102,24 @@ def main():
         except Exception as e:
             print(f"WARN: feed fetch failed: {e}", file=sys.stderr)
             items = cache.get(key, []); used_cache = True
-        for it in items[: feed.get("latest_count", 3)]:
+        def enrich(it):
             it = dict(it); it["platform"] = feed["platform"]
             override = (site.get("blog_image_overrides") or {}).get(it["url"])
             if override: it["image"] = override
-            latest.append(it)
+            return it
+        for it in items[: feed.get("latest_count", 3)]:
+            latest.append(enrich(it))
+        if feed.get("home"):
+            pkey = "popular:" + feed["home"]
+            try:
+                praw = fetch_popular(feed["home"]); cache[pkey] = praw
+            except Exception as e:
+                print(f"WARN: popular fetch failed: {e}", file=sys.stderr)
+                praw = cache.get(pkey, []); used_cache = True
+            by_url = {it["url"]: it for it in items}
+            for pr in praw[:3]:
+                base = by_url.get(pr["url"]) or {"title": pr["title"], "url": pr["url"], "date": "", "image": None, "sort": 0}
+                popular.append(enrich(base))
     CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1), encoding="utf-8")
 
     def project_html(p):
@@ -182,7 +211,10 @@ def main():
 
   <section class="section" id="writing">
     <div class="section-head"><h2>ブログ</h2></div>
+    <p class="label sub-label">最新の記事</p>
     <div class="cards">{"".join(card_html(c) for c in latest) or "<p>記事を取得できませんでした。</p>"}</div>
+    <p class="label sub-label">人気の記事</p>
+    <div class="cards">{"".join(card_html(c) for c in popular) or "<p>記事を取得できませんでした。</p>"}</div>
     {note}
   </section>
 

@@ -276,5 +276,392 @@
   "featured": false,
   "icon": "assets/proj-local-perspective-correction.svg",
   "bg": "assets/proj-bg-local-perspective-correction.svg"
- }
+ },
+ "https://waku-take-a.blogspot.com/feeds/posts/default?alt=rss&max-results=200": [
+  {
+   "title": "AIは嘘をつく。でも本当に危険なのはそこじゃない。",
+   "url": "https://waku-take-a.blogspot.com/2026/06/aiweaknesses001.html",
+   "date": "2026.06.15",
+   "sort": 1781531169.0,
+   "image": null
+  },
+  {
+   "title": "ナレッジカットオフ-2026/05/14",
+   "url": "https://waku-take-a.blogspot.com/2026/05/knowledge-cutoff-20260514.html",
+   "date": "2026.05.14",
+   "sort": 1778753668.0,
+   "image": null
+  },
+  {
+   "title": "Termux上でStreamlitを動作させてみた",
+   "url": "https://waku-take-a.blogspot.com/2026/05/streamlit-on-termux-001.html",
+   "date": "2026.05.10",
+   "sort": 1778421180.0,
+   "image": null
+  },
+  {
+   "title": "onnxruntime.dllの初期化ルーチン失敗～原因特定まで",
+   "url": "https://waku-take-a.blogspot.com/2026/05/onnxruntimedll.html",
+   "date": "2026.05.08",
+   "sort": 1778204820.0,
+   "image": null
+  },
+  {
+   "title": "ワークスロップ（Workslop）について",
+   "url": "https://waku-take-a.blogspot.com/2026/03/workslop.html",
+   "date": "2026.03.07",
+   "sort": 1772889180.0,
+   "image": null
+  },
+  {
+   "title": "蒸気で前処理するドリップコーヒーの淹れ方",
+   "url": "https://waku-take-a.blogspot.com/2025/12/blog-post.html",
+   "date": "2025.12.15",
+   "sort": 1765840272.0,
+   "image": null
+  },
+  {
+   "title": "Am⚪️zonカスタマーサービスでオペレーターと繋ぐ方法",
+   "url": "https://waku-take-a.blogspot.com/2023/10/amzon_24.html",
+   "date": "2023.10.24",
+   "sort": 1698151680.0,
+   "image": null
+  },
+  {
+   "title": "Am⚪️zon経由で販売店さんと会話する方法",
+   "url": "https://waku-take-a.blogspot.com/2023/10/amzon.html",
+   "date": "2023.10.24",
+   "sort": 1698149520.0,
+   "image": null
+  },
+  {
+   "title": "リモートデスクトップ接続(mstsc.exe)について その5",
+   "url": "https://waku-take-a.blogspot.com/2020/05/mstscexe-5.html",
+   "date": "2020.05.10",
+   "sort": 1589072700.0,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEkGo0OtPciYyld4Oy9tHZAqSVnD__dyTBsWw7YsxdiRHptQTt9sGjltekVVrZKBkwtNfZt2AkDy68-PT1j04T4_izod18gI6m7xfmx_84_EqfcfOhCBoD9WNi3786gH4DR3Zhy6W8qPY/s1600/rdp001.jpg"
+  },
+  {
+   "title": "リモートデスクトップ接続(mstsc.exe)について その4",
+   "url": "https://waku-take-a.blogspot.com/2020/05/mstscexe-3.html",
+   "date": "2020.05.08",
+   "sort": 1588904340.0,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjqYnfMcAnRJM2y_ubaA9ayt2ozr_EyuHv6lh05ukrWNNO0YOKowFzug3cm8XioTsXF54KBeR_zVNjul6uwlFUBSPeejX4vMHHlEkTL8p2SPyPYemrFxBMKYj1jKOoiPTb0NTtXNT7ibrw/s1600/alttab_001.jpg"
+  },
+  {
+   "title": "特別定額給付金の申請をしてみました",
+   "url": "https://waku-take-a.blogspot.com/2020/05/blog-post.html",
+   "date": "2020.05.02",
+   "sort": 1588384860.0,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0f3LzXRkUprPYdbgdePpIDA9R8wkVN2zgCvtSJwS7RMhUx3aJZYd7g7FOyUNQOcucamqcWqleoHaMu2qXg4cSygHmh4BMJiE5rdRZUPCHJFhrlAzV6hoRJ4NU8Wzff-dwzutQhncf13c/s1600/tokubetsu001.jpg"
+  },
+  {
+   "title": "リモートデスクトップ接続(mstsc.exe)について その3",
+   "url": "https://waku-take-a.blogspot.com/2020/04/mstscexe-2.html",
+   "date": "2020.04.28",
+   "sort": 1588045740.0,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg4VYKj8pvl4JU2PM1za0rZNQQ3-VjXv3DLcbqsV9I7uJ5tYAnvKAzI_YKEdRKNA3PrPjPXutvIU14QlD1YX97CVM7F9KHQKoKniJ_eSOxha-yMAy4_NYjt73AW74qHKU0omYwcJDUV3So/s1600/saitekika-rdp-000.jpg"
+  },
+  {
+   "title": "サクラエディターでGrep置換",
+   "url": "https://waku-take-a.blogspot.com/2020/04/grep.html",
+   "date": "2020.04.20",
+   "sort": 1587354840.0,
+   "image": "https://sakura-editor.github.io/sakura_ed.gif"
+  },
+  {
+   "title": "リモートデスクトップ接続(mstsc.exe)について その2",
+   "url": "https://waku-take-a.blogspot.com/2020/04/ctrl-alt-delete.html",
+   "date": "2020.04.20",
+   "sort": 1587350580.0,
+   "image": null
+  },
+  {
+   "title": "リモートデスクトップ接続(mstsc.exe)について",
+   "url": "https://waku-take-a.blogspot.com/2020/04/mstscexe.html",
+   "date": "2020.04.16",
+   "sort": 1587042180.0,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhqLqpoTrPWjLcU4v_TFMPnCnofeZCMnqmlFwUqiVIm7XqhSyxKWgWoxdv5zVubnvzPGmIRV2InrjOiQGU76w23X8Ln6g4D9sojA5UxceYu7gH5zhpSzTrzYR6yFbFA2IAsskcC61isbmI/s1600/mstsc002.jpg"
+  },
+  {
+   "title": "IronPythonのスクリプトをVisual Studio Codeで実行する方法（新）",
+   "url": "https://waku-take-a.blogspot.com/2019/07/ironpythonvisual-studio-code-02.html",
+   "date": "2019.07.01",
+   "sort": 1561990140.0,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEga8zP2YjE1Kyq5pCO4iTLlecjTbb8VixZVYOJ0CyX38sTu31KJy31ga-aLLclga9FhSWzjLyvY8DNKHU8UMG7Gt4l8rehaMl50RjUdQO736_DPYk_e7V0Fx2tiBlIGkJ7VqNRv5KRa3P4/s1600/ExampleOfDatabinding2_003.jpg"
+  },
+  {
+   "title": "Googleフォームのテスト",
+   "url": "https://waku-take-a.blogspot.com/2019/05/google.html",
+   "date": "2019.05.28",
+   "sort": 1559054580.0,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgYtH-9tFbYjKAYp5webXVLadE-AxZXCh4W894PXQSzeSzETHKcvYbic6xc4mRVGVotxK5R2szDEBBcRM6q-HltYmAL27M_sUPxMG2kzYJ7WVUxBtjGkHu-S6pgQhCh4RpJFTj-KNSDe8U/s1600/googleform001.jpg"
+  },
+  {
+   "title": "Visual Studioのソリューションファイルのダウングレード",
+   "url": "https://waku-take-a.blogspot.com/2019/05/visual-studio.html",
+   "date": "2019.05.26",
+   "sort": 1558841280.0,
+   "image": null
+  },
+  {
+   "title": "Python3でDigest認証",
+   "url": "https://waku-take-a.blogspot.com/2019/05/python3digest.html",
+   "date": "2019.05.24",
+   "sort": 1558696020.0,
+   "image": null
+  },
+  {
+   "title": "Python3でBasic認証",
+   "url": "https://waku-take-a.blogspot.com/2019/05/python3basic.html",
+   "date": "2019.05.20",
+   "sort": 1558361280.0,
+   "image": null
+  },
+  {
+   "title": "「pip install」で見つからないと言われた場合",
+   "url": "https://waku-take-a.blogspot.com/2019/05/pythonpip001.html",
+   "date": "2019.05.16",
+   "sort": 1558040640.0,
+   "image": null
+  },
+  {
+   "title": "LivetのVisual Studio 2017用プロジェクトテンプレートなどについて",
+   "url": "https://waku-take-a.blogspot.com/2019/02/visualstudio2017livet.html",
+   "date": "2019.02.28",
+   "sort": 1551363120.0,
+   "image": "https://okazuki.gallerycdn.vsassets.io/extensions/okazuki/livet/2.2.1/1545805416958/Microsoft.VisualStudio.Services.Icons.Default"
+  },
+  {
+   "title": "IronPythonからOpenCVを利用する その4",
+   "url": "https://waku-take-a.blogspot.com/2018/12/ironpythonopencv-4.html",
+   "date": "2018.12.25",
+   "sort": 1545778620.0,
+   "image": null
+  },
+  {
+   "title": "IronPythonからZXing.Netを利用してバーコードを扱ってみます",
+   "url": "https://waku-take-a.blogspot.com/2018/12/ironpython-zxing.html",
+   "date": "2018.12.20",
+   "sort": 1545345540.0,
+   "image": null
+  },
+  {
+   "title": "GitBucket＋OpenLDAPでGitHubクローンな環境 その3",
+   "url": "https://waku-take-a.blogspot.com/2018/11/gitbucket-openldap03.html",
+   "date": "2018.11.25",
+   "sort": 1543135260.0,
+   "image": null
+  },
+  {
+   "title": "GitBucket＋OpenLdapでGitHubクローンな環境 その2",
+   "url": "https://waku-take-a.blogspot.com/2018/11/gitbucket-openldap02.html",
+   "date": "2018.11.25",
+   "sort": 1543116120.0,
+   "image": null
+  },
+  {
+   "title": "GitBucket＋OpenLDAPでGitHubクローンな環境",
+   "url": "https://waku-take-a.blogspot.com/2018/11/gitbucket-openldap01.html",
+   "date": "2018.11.25",
+   "sort": 1543114620.0,
+   "image": null
+  },
+  {
+   "title": "IronPythonからOpenCVを利用する その3",
+   "url": "https://waku-take-a.blogspot.com/2018/11/wkopencvsharp003.html",
+   "date": "2018.11.15",
+   "sort": 1542292740.0,
+   "image": null
+  },
+  {
+   "title": "IronPython Consoleを便利に使うために",
+   "url": "https://waku-take-a.blogspot.com/2018/10/ironpythontips001.html",
+   "date": "2018.10.17",
+   "sort": 1539783540.0,
+   "image": null
+  },
+  {
+   "title": "IronPythonからOpenCVを利用する その2",
+   "url": "https://waku-take-a.blogspot.com/2018/10/wkopencvsharp001_13.html",
+   "date": "2018.10.13",
+   "sort": 1539428820.0,
+   "image": null
+  },
+  {
+   "title": "IronPythonからOpenCVを利用する",
+   "url": "https://waku-take-a.blogspot.com/2018/10/ironpythonopencv.html",
+   "date": "2018.10.07",
+   "sort": 1538882040.0,
+   "image": null
+  },
+  {
+   "title": "ゾーン識別子によるエラー",
+   "url": "https://waku-take-a.blogspot.com/2018/08/wkrdotnet002_30.html",
+   "date": "2018.08.30",
+   "sort": 1535636880.0,
+   "image": null
+  },
+  {
+   "title": "IronPythonから統計解析Rを利用する",
+   "url": "https://waku-take-a.blogspot.com/2018/08/wkrdotnet001.html",
+   "date": "2018.08.26",
+   "sort": 1535284920.0,
+   "image": null
+  },
+  {
+   "title": "IronPythonのモジュールをdll化する",
+   "url": "https://waku-take-a.blogspot.com/2018/08/ironpython-pyc.html",
+   "date": "2018.08.22",
+   "sort": 1534934160.0,
+   "image": null
+  },
+  {
+   "title": "Blogger ＋ Markdownで画像サイズの変更",
+   "url": "https://waku-take-a.blogspot.com/2018/08/bloggermarkdownimage2.html",
+   "date": "2018.08.09",
+   "sort": 1533821340.0,
+   "image": "https://3.bp.blogspot.com/～～/s1600/lena-std.jpg"
+  },
+  {
+   "title": "Bloggerの投稿のURL名を自分で決める",
+   "url": "https://waku-take-a.blogspot.com/2018/08/hoge-001.html",
+   "date": "2018.08.02",
+   "sort": 1533207660.0,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiSycLnyC1z6bcMnWQ87tK_4w1m2fHUF6T1Hh26YuKHuWu4KizJboQOOUEFiejL5XrGFL2Qj7Qz6AEvFlDzR7TigtlCngakl5BluhVAt2fYtHbCxvaIM364ER7_0MI2cOz6GwOy8E7O274/s640/hoge_005.jpg"
+  },
+  {
+   "title": "BloggerでMarkdownを利用する",
+   "url": "https://waku-take-a.blogspot.com/2018/07/usemarkdownonblogger.html",
+   "date": "2018.07.31",
+   "sort": 1533037440.0,
+   "image": null
+  },
+  {
+   "title": "Zenfone2 Laser ZE500KLをRoot化してみます",
+   "url": "https://waku-take-a.blogspot.com/2018/07/zenfone2laserze500kl-root.html",
+   "date": "2018.07.30",
+   "sort": 1532952900.0,
+   "image": null
+  },
+  {
+   "title": "Markdown TOCのすすめ",
+   "url": "https://waku-take-a.blogspot.com/2018/07/markdown-toc.html",
+   "date": "2018.07.02",
+   "sort": 1530534300.0,
+   "image": null
+  },
+  {
+   "title": "IronPythonでデータバインディング その3",
+   "url": "https://waku-take-a.blogspot.com/2018/06/ironpython-3.html",
+   "date": "2018.06.21",
+   "sort": 1529593800.0,
+   "image": null
+  },
+  {
+   "title": "プログラムについての注意点",
+   "url": "https://waku-take-a.blogspot.com/2018/06/pointstobecareful.html",
+   "date": "2018.06.20",
+   "sort": 1529495700.0,
+   "image": null
+  },
+  {
+   "title": "IronPythonのスクリプトをVisual Studio Codeで実行する方法（旧）",
+   "url": "https://waku-take-a.blogspot.com/2018/06/ironpythonvisual-studio-code.html",
+   "date": "2018.06.20",
+   "sort": 1529493180.0,
+   "image": null
+  },
+  {
+   "title": "IronPythonの変数はC#ではどう見える？",
+   "url": "https://waku-take-a.blogspot.com/2018/06/ironpythonc.html",
+   "date": "2018.06.18",
+   "sort": 1529355360.0,
+   "image": null
+  },
+  {
+   "title": "IronPythonでデータバインディング その2",
+   "url": "https://waku-take-a.blogspot.com/2018/06/ironpython-2.html",
+   "date": "2018.06.16",
+   "sort": 1529122800.0,
+   "image": null
+  },
+  {
+   "title": "Markdown PDFのすすめ",
+   "url": "https://waku-take-a.blogspot.com/2018/06/markdown-pdf.html",
+   "date": "2018.06.14",
+   "sort": 1528982040.0,
+   "image": null
+  },
+  {
+   "title": "IronPythonでデータバインディング",
+   "url": "https://waku-take-a.blogspot.com/2018/06/ironpythondatabinding.html",
+   "date": "2018.06.13",
+   "sort": 1528892100.0,
+   "image": null
+  },
+  {
+   "title": "Blogger用テンプレートVaster2を試す その2",
+   "url": "https://waku-take-a.blogspot.com/2018/02/bloggervaster2-2.html",
+   "date": "2018.02.24",
+   "sort": 1519456560.0,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiFowvt_D3NKx7-ggv0ly7orlesDLoPE_eJDMUlDcM0nOT0zaZ-outmmAavTuh5wsWheHOBQunlonpvOchNZCsFWEdPsfGdQvDAULPzTUIflwM4s1my_XC5nyMeYWUeqDayyuyKLlflKUo/s1600/customize_01.jpg"
+  },
+  {
+   "title": "Blogger用テンプレートVaster2を試す その1",
+   "url": "https://waku-take-a.blogspot.com/2018/02/blog-post.html",
+   "date": "2018.02.21",
+   "sort": 1519224060.0,
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgH_rwjJC6KcMHpBfKuYUCnDINSSLi774Xw85hXQxQkX7Tg6wfJ0D5MZTkdjOG50TwuV8AYeYC4dBOK3dg1n6tbDG7gNLWkpZ_xygBBX0S53KDYYjSahabFZEfUAXTY1g6jHzJytgzVTrk/s1600/apply_template_001.jpg"
+  },
+  {
+   "title": "TEST",
+   "url": "https://waku-take-a.blogspot.com/2016/10/test.html",
+   "date": "2016.10.28",
+   "sort": 1477668300.0,
+   "image": null
+  }
+ ],
+ "popular:https://waku-take-a.blogspot.com/": [
+  {
+   "title": "サクラエディターでGrep置換",
+   "url": "https://waku-take-a.blogspot.com/2020/04/grep.html"
+  },
+  {
+   "title": "Visual Studioのソリューションファイルのダウングレード",
+   "url": "https://waku-take-a.blogspot.com/2019/05/visual-studio.html"
+  },
+  {
+   "title": "Markdown TOCのすすめ",
+   "url": "https://waku-take-a.blogspot.com/2018/07/markdown-toc.html"
+  },
+  {
+   "title": "Markdown PDFのすすめ",
+   "url": "https://waku-take-a.blogspot.com/2018/06/markdown-pdf.html"
+  },
+  {
+   "title": "Zenfone2 Laser ZE500KLをRoot化してみます",
+   "url": "https://waku-take-a.blogspot.com/2018/07/zenfone2laserze500kl-root.html"
+  },
+  {
+   "title": "Python3でBasic認証",
+   "url": "https://waku-take-a.blogspot.com/2019/05/python3basic.html"
+  },
+  {
+   "title": "ゾーン識別子によるエラー",
+   "url": "https://waku-take-a.blogspot.com/2018/08/wkrdotnet002_30.html"
+  },
+  {
+   "title": "Python3でDigest認証",
+   "url": "https://waku-take-a.blogspot.com/2019/05/python3digest.html"
+  },
+  {
+   "title": "Termux上でStreamlitを動作させてみた",
+   "url": "https://waku-take-a.blogspot.com/2026/05/streamlit-on-termux-001.html"
+  },
+  {
+   "title": "IronPythonのスクリプトをVisual Studio Codeで実行する方法（旧）",
+   "url": "https://waku-take-a.blogspot.com/2018/06/ironpythonvisual-studio-code.html"
+  }
+ ]
 }

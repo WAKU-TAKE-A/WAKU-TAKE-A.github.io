@@ -80,3 +80,4 @@ footer a{text-decoration:none}
 .wb-banner{background:#fff;border-bottom:1px solid var(--border);display:grid;place-items:center;padding:16px 12px}
 .wb-banner img{width:100%;max-width:300px;height:auto}
 .wb-body{padding:1rem 1.2rem 1.1rem}
+.sub-label{margin:1.3rem 0 .6rem}

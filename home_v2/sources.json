@@ -2,10 +2,10 @@
  "feeds": [
   {
    "home": "https://waku-take-a.blogspot.com/",
-   "latest_count": 3,
+   "latest_count": 1,
    "platform": "Blogger",
    "type": "rss",
-   "url": "https://waku-take-a.blogspot.com/feeds/posts/default?alt=rss&max-results=30"
+   "url": "https://waku-take-a.blogspot.com/feeds/posts/default?alt=rss&max-results=200"
   }
  ],
  "manual_cards": [
