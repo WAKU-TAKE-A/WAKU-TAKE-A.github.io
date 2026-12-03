@@ -208,6 +208,7 @@ def main():
     <div class="bento bento--wb">
       {"".join(wb_html(w) for w in cfg.get("workbench", []))}
     </div>
+    <p class="more"><a href="{esc(site['old_site_url'])}">旧サイトで記事をすべて見る →</a></p>
   </section>
 
   <section class="section" id="writing">
@@ -217,6 +218,7 @@ def main():
     <p class="label sub-label">人気の記事</p>
     <div class="cards">{"".join(card_html(c) for c in popular) or "<p>記事を取得できませんでした。</p>"}</div>
     {note}
+    <p class="more"><a href="{esc(site['blog_url'])}" target="_blank" rel="noopener">Bloggerでブログをすべて見る →</a></p>
   </section>
 
   <section class="section" id="software">
@@ -224,6 +226,7 @@ def main():
     <div class="bento">
       {"".join(project_html(p) for p in projects)}
     </div>
+    <p class="more"><a href="{esc(site['github_url'])}" target="_blank" rel="noopener">GitHubでリポジトリをすべて見る →</a></p>
   </section>
   {movie_section}
 
