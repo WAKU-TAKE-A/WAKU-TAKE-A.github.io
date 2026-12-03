@@ -62,7 +62,7 @@
   "github_url": "https://github.com/WAKU-TAKE-A",
   "hero_en": "FROM USER TO MAKER.",
   "hero_jp": "使うだけだったオンラインソフトを、今度は作って、伝える。",
-  "hero_lead": "大学の頃、株式会社ベクターがオンラインソフトのサイトを開設した頃から、オンラインソフトは「使うもの」でした。ずっと使うだけだったのですが、もっと関わりたくなりました。使う際の自分なりのポイントは本サイトとBloggerで、自分で作成したソフトはGitHubで発信していきます。",
+  "hero_lead": "OSSのTIPSはGitHub Pagesに、つぶやきはBloggerに、作ったソフトはGitHubに。現場でそのまま役立つ、仕事場のようなサイトを目指しています。",
   "name": "WAKU-TAKE-A PROGRAM",
   "old_site_note": "試作中は現在のトップ（../index.html）を指します。昇格時は ./wiki.html に差し替えます。",
   "old_site_url": "../index.html",
