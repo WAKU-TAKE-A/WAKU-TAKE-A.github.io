@@ -237,6 +237,7 @@ def main():
 </main>
 
 <footer>
+  <nav class="foot-nav"><a href="./caution.html">注意点</a></nav>
   <span>© 2026 {esc(site['name'])}</span>
 </footer>
 <script>

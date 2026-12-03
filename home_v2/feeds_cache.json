@@ -5,7 +5,7 @@
   "desc": "ImageJ plugins using OpenCV",
   "lang": "Java",
   "stars": 3,
-  "updated": "2026-11-09",
+  "updated": "2026-12-03",
   "featured": true,
   "icon": "assets/proj-ijtoolsusingopencv.svg",
   "bg": "assets/proj-bg-ijtoolsusingopencv.svg"
