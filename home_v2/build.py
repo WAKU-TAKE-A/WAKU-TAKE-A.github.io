@@ -194,6 +194,7 @@ def main():
     <a class="btn btn--accent" href="#articles">OSSのTIPS</a>
     <a class="btn btn--accent" href="#writing">ブログ</a>
     <a class="btn btn--accent" href="#software">作成したソフト</a>
+    <a class="btn btn--accent" href="https://x.com/WAKU_TAKE_A" target="_blank" rel="noopener">X</a>
     <a class="btn btn--accent" href="./caution.html">注意点</a>
   </div>
   <div class="search">
