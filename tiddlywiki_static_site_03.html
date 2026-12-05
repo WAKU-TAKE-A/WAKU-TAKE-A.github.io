@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RB0F8HLXSX"></script><script>  window.dataLayer = window.dataLayer || [];  function gtag(){dataLayer.push(arguments);}  gtag('js', new Date());  gtag('config', 'G-RB0F8HLXSX');</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6163695023100481" crossorigin="anonymous"></script>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="generator" content="TiddlyWiki" />
+<meta name="tiddlywiki-version" content="5.4.1" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="format-detection" content="telephone=no">
+<link id="faviconLink" rel="shortcut icon" href="favicon.ico">
+<link rel="stylesheet" href="static.css">
+<title>Node.js上のTiddlyWikiで静的サイトを生成する方法3: WAKU-TAKE-A  PROGRAM</title>
+</head>
+<body class="tc-body">
+
+<section class="tc-story-river tc-static-story-river">
+<p><div class="tc-tiddler-frame tc-tiddler-view-frame tc-tiddler-exists  tc-tagged-TiddlyWiki" data-tags="TiddlyWiki" data-tiddler-title="tiddlywiki_static_site_03" role="article"><div class="tc-tiddler-title tc-clearfix"><div class="tc-titlebar"><span class="tc-tiddler-controls"><button aria-expanded="false" aria-label="more" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fmore-tiddler-actions" title="More actions"></button><span class="tc-reveal" hidden="true"></span><button aria-label="Edit this tiddler" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fedit" title="Edit this tiddler"></button><button aria-label="close" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fclose" title="Close this tiddler"></button><span class="tc-reveal"><button aria-label="fold tiddler" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Ffold" title="Fold the body of this tiddler"></button></span><span class="tc-reveal" hidden="true"></span></span><span><h2 class="tc-title">Node.js上のTiddlyWikiで静的サイトを生成する方法3</h2></span></div><div class="tc-tiddler-info tc-popup-handle tc-reveal" hidden="true"></div></div><div class="tc-reveal"></div><div class="tc-reveal"><div class="tc-subtitle tc-clearfix">5th December 2026 at 6:56pm</div></div><div class="tc-reveal"><div class="tc-tags-wrapper"><span class="tc-tag-list-item" data-tag-title="TiddlyWiki"><span aria-expanded="false" class="tc-tag-label tc-btn-invisible" draggable="true" style="fill:#333333;color:#333333;"><span class="tc-tag-exists">TiddlyWiki</span></span><span class="tc-drop-down tc-reveal" hidden="true"></span></span></div></div><div class="tc-tiddler-body tc-clearfix tc-reveal"><p>TiddlyWikiの標準機能で静的サイトを出力すると、TiddlerのタイトルがそのままURLエンコードされてHTMLファイル名になります。</p><p>たとえばタイトルが「<code>記法について</code>」の場合、出力ファイル名は <code>%E8%A8%98%E6%B3%95%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6.html</code> のようになります。</p><h1 class="">なぜ英語のファイル名に分けるのか</h1><p>日本語タイトルのまま静的サイトを運用すると、以下のような問題が起きやすくなります。</p><ul><li>URLが長くなり、SNSやドキュメントに貼ったときに見づらくなる</li><li>Windows環境ではパス全体の長さが260文字制限（<code>MAX_PATH</code>）に達し、コピーやビルド処理が失敗することがある</li><li>記事の見出しを少し修正しただけでURL（ファイル名）が変わってしまい、外部からのリンクが切れる</li></ul><p>そこで本サイトでは、**Tiddlerのタイトル（＝ファイル名）は英語のスラッグ（半角英数字と <code>_</code> など）にしておき、出力後のHTMLタイトルだけを <code>convert_title.csv</code> で日本語へ変換する**方式を採っています。</p><h1 class="">仕組みと手順</h1><h2 class=""><u>1. Tiddlerタイトルは英語スラッグにする</u></h2><p>TiddlyWiki側では、記事のタイトルを <code>tiddlywiki_static_site_03</code> のような英語スラッグで作成します。</p><p>他の記事からリンクするときは、以下のように「表示名」と「英語スラッグ」を <code>|</code> で分けて書きます。</p><pre class="hljs"><code class="text hljs">[[Node.js上のTiddlyWikiで静的サイトを生成する方法3|tiddlywiki_static_site_03]]</code></pre><h2 class=""><u>2. convert_title.csv を用意する</u></h2><p>文字コード UTF-8（カンマ区切り）で、<code>filename,title</code> の対応表を用意します。</p><pre><code>filename,title
+tiddlywiki_static_site,Node.js上のTiddlyWikiで静的サイトを生成する方法
+tiddlywiki_static_site_02,Node.js上のTiddlyWikiで静的サイトを生成する方法2
+tiddlywiki_static_site_03,Node.js上のTiddlyWikiで静的サイトを生成する方法3</code></pre><h2 class=""><u>3. ビルド後のHTMLを置換する</u></h2><p><code>npx tiddlywiki ./wiki --build static</code> で出力された各HTMLファイルには、英語スラッグのままの <code>&lt;title&gt;</code> タグと見出し <code>&lt;h2 class="tc-title"&gt;</code> が入っています。</p><p>Pythonなどで <code>convert_title.csv</code> を読み込み、対象HTMLの <code>&lt;title&gt;</code> と <code>&lt;h2 class="tc-title"&gt;</code> を置換します。</p><pre class="hljs"><code class="python hljs"><span class="hljs-keyword">import</span> csv, os, re
+
+<span class="hljs-keyword">with</span> <span class="hljs-built_in">open</span>(<span class="hljs-string">&quot;convert_title.csv&quot;</span>, encoding=<span class="hljs-string">&quot;utf-8&quot;</span>) <span class="hljs-keyword">as</span> f:
+    titles = {row[<span class="hljs-string">&quot;filename&quot;</span>]: row[<span class="hljs-string">&quot;title&quot;</span>] <span class="hljs-keyword">for</span> row <span class="hljs-keyword">in</span> csv.DictReader(f)}
+
+<span class="hljs-keyword">for</span> stem, jp_title <span class="hljs-keyword">in</span> titles.items():
+    path = os.path.join(<span class="hljs-string">&quot;wiki/output/static&quot;</span>, stem + <span class="hljs-string">&quot;.html&quot;</span>)
+    <span class="hljs-keyword">if</span> <span class="hljs-keyword">not</span> os.path.exists(path):
+        <span class="hljs-keyword">continue</span>
+    s = <span class="hljs-built_in">open</span>(path, encoding=<span class="hljs-string">&quot;utf-8&quot;</span>).read()
+    s = re.sub(<span class="hljs-string">r&quot;&lt;title&gt;&quot;</span> + re.escape(stem), <span class="hljs-string">&quot;&lt;title&gt;&quot;</span> + jp_title, s)
+    s = re.sub(<span class="hljs-string">r&#x27;&lt;h2 class=&quot;tc-title&quot;&gt;&#x27;</span> + re.escape(stem), <span class="hljs-string">&#x27;&lt;h2 class=&quot;tc-title&quot;&gt;&#x27;</span> + jp_title, s)
+    <span class="hljs-built_in">open</span>(path, <span class="hljs-string">&quot;w&quot;</span>, encoding=<span class="hljs-string">&quot;utf-8&quot;</span>).write(s)</code></pre><h1 class="">出力確認のポイント</h1><p>変換後、出力されたHTMLを確認して以下が満たされていればOKです。</p><ul><li>ファイル名が英語スラッグのまま（例：<code>tiddlywiki_static_site_03.html</code>）であること</li><li>ブラウザのタブに表示される <code>&lt;title&gt;</code> とページ見出しの <code>&lt;h2 class="tc-title"&gt;</code> が、それぞれ <code>convert_title.csv</code> で指定した日本語タイトルに変わっていること</li></ul><hr><p><a class="tc-tiddlylink tc-tiddlylink-resolves" href="index.html"><svg class="tc-image-home-button tc-image-button" height="22pt" viewBox="0 0 128 128" width="22pt"><path d="M112.985 119.502c.01-.165.015-.331.015-.499V67.568c3.137 2.948 8.076 2.884 11.134-.174a7.999 7.999 0 00-.002-11.316L70.396 2.343A7.978 7.978 0 0064.734 0a7.957 7.957 0 00-5.656 2.343L33 28.42V8.007C33 3.585 29.41 0 25 0c-4.418 0-8 3.59-8 8.007V44.42L5.342 56.078c-3.125 3.125-3.12 8.198-.002 11.316a7.999 7.999 0 0011.316-.003l.344-.343v52.945a8.11 8.11 0 000 .007c0 4.418 3.588 8 8 8h80c4.419 0 8-3.59 8-8a8.11 8.11 0 00-.015-.498zM97 112V51.574L64.737 19.31 33 51.048V112h64z" fill-rule="evenodd"></path></svg>Homeへ</a><svg class="tc-image-blank tc-image-button" height="22pt" viewBox="0 0 128 128" width="22pt"></svg><a class="tc-tiddlylink tc-tiddlylink-resolves" href="TiddlyWiki.html"><svg class="tc-image-up-arrow tc-image-button" height="22pt" viewBox="0 0 128 128" width="22pt"><path d="M63.892.281c2.027 0 4.054.77 5.6 2.316l55.98 55.98a7.92 7.92 0 010 11.196c-3.086 3.085-8.104 3.092-11.196 0L63.894 19.393 13.513 69.774a7.92 7.92 0 01-11.196 0c-3.085-3.086-3.092-8.105 0-11.196l55.98-55.98A7.892 7.892 0 0163.893.28z"></path></svg>TiddlyWikiの記事Topへ</a></p></div>
+</div></p>
+</section>
+</body>
+</html>
+
