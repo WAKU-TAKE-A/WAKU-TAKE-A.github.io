@@ -16,7 +16,7 @@
 <body class="tc-body">
 
 <section class="tc-story-river tc-static-story-river">
-<p><div class="tc-tiddler-frame tc-tiddler-view-frame tc-tiddler-exists  tc-tagged-IJToolsUsingOpenCV" data-tags="IJToolsUsingOpenCV" data-tiddler-title="OCV_AdaptiveThreshold.md" role="article"><div class="tc-tiddler-title tc-clearfix"><div class="tc-titlebar"><span class="tc-tiddler-controls"><button aria-expanded="false" aria-label="more" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fmore-tiddler-actions" title="More actions"></button><span class="tc-reveal" hidden="true"></span><button aria-label="Edit this tiddler" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fedit" title="Edit this tiddler"></button><button aria-label="close" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fclose" title="Close this tiddler"></button><span class="tc-reveal"><button aria-label="fold tiddler" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Ffold" title="Fold the body of this tiddler"></button></span><span class="tc-reveal" hidden="true"></span></span><span><h2 class="tc-title">OCV_AdaptiveThreshold</h2></span></div><div class="tc-tiddler-info tc-popup-handle tc-reveal" hidden="true"></div></div><div class="tc-reveal"></div><div class="tc-reveal"><div class="tc-subtitle tc-clearfix">31st December 2025 at 10:53pm</div></div><div class="tc-reveal"><div class="tc-tags-wrapper"><span class="tc-tag-list-item" data-tag-title="IJToolsUsingOpenCV"><span aria-expanded="false" class="tc-tag-label tc-btn-invisible" draggable="true" style="fill:#333333;color:#333333;"><span class="tc-tag-missing">IJToolsUsingOpenCV</span></span><span class="tc-drop-down tc-reveal" hidden="true"></span></span></div></div><div class="tc-tiddler-body tc-clearfix tc-reveal"><div class="markdown">
+<p><div class="tc-tiddler-frame tc-tiddler-view-frame tc-tiddler-exists  tc-tagged-IJToolsUsingOpenCV" data-tags="IJToolsUsingOpenCV" data-tiddler-title="OCV_AdaptiveThreshold.md" role="article"><div class="tc-tiddler-title tc-clearfix"><div class="tc-titlebar"><span class="tc-tiddler-controls"><button aria-expanded="false" aria-label="more" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fmore-tiddler-actions" title="More actions"></button><span class="tc-reveal" hidden="true"></span><button aria-label="Edit this tiddler" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fedit" title="Edit this tiddler"></button><button aria-label="close" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fclose" title="Close this tiddler"></button><span class="tc-reveal"><button aria-label="fold tiddler" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Ffold" title="Fold the body of this tiddler"></button></span><span class="tc-reveal" hidden="true"></span></span><span><h2 class="tc-title">OCV_AdaptiveThreshold</h2></span></div><div class="tc-tiddler-info tc-popup-handle tc-reveal" hidden="true"></div></div><div class="tc-reveal"></div><div class="tc-reveal"><div class="tc-subtitle tc-clearfix">6th December 2026 at 11:15am</div></div><div class="tc-reveal"><div class="tc-tags-wrapper"><span class="tc-tag-list-item" data-tag-title="IJToolsUsingOpenCV"><span aria-expanded="false" class="tc-tag-label tc-btn-invisible" draggable="true" style="fill:#333333;color:#333333;"><span class="tc-tag-missing">IJToolsUsingOpenCV</span></span><span class="tc-drop-down tc-reveal" hidden="true"></span></span></div></div><div class="tc-tiddler-body tc-clearfix tc-reveal"><div class="markdown">
 <h1>OCV_AdaptiveThreshold（適応的閾値処理）</h1>
 <h2>1. 概要：画像処理の仕組み</h2>
 <p>画像全体で一つの閾値を用いる通常の二値化とは異なり、各ピクセルの周囲（局所領域）の明るさを分析して、場所ごとに最適な閾値を自動決定します。
@@ -39,13 +39,13 @@
 <li>ADAPTIVE_THRESH_MEAN_C（単純な平滑化）、ADAPTIVE_THRESH_GAUSSIAN_C（ガウシアンフィルタによる平滑化）のどちらかを選択します。</li>
 <li>元画像を上記で設定した方法で平滑化します。カーネルのサイズはblockSizeです。</li>
 <li>元画像と平滑化画像の差分処理を行います。</li>
-<li>差分画像をconstSubstractedFromMeanで指定した閾値で2値化します。</li>
+<li>差分画像をconstSubtractedFromMeanで指定した閾値で2値化します。</li>
 </ol>
-<p>差分画像は0近傍の画像になります。輝度変化により輝度が生じますので、constSubstractedFromMeanで指定した閾値で2値化します。ただし、正の変化しか出力されないので注意してください。
+<p>差分画像は0近傍の画像になります。輝度変化により輝度が生じますので、constSubtractedFromMeanで指定した閾値で2値化します。ただし、正の変化しか出力されないので注意してください。
 </p>
 <p>所望のエッジが負の変化の場合は、画像の輝度を反転してから（Edit ⇒ Invert）、本処理を行ってみてください。
 </p>
-<p>ダイアログのthreshholdTypeのTHRESH_BINARY_INVは、最後の2値化での反転なので注意してください。
+<p>ダイアログのthresholdTypeのTHRESH_BINARY_INVは、最後の2値化での反転なので注意してください。
 </p>
 <p><img alt="OCV_AdaptiveThreshold2" src="img/OCV_AdaptiveThreshold_002.jpg">
 </p>
