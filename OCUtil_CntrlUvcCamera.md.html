@@ -16,7 +16,7 @@
 <body class="tc-body">
 
 <section class="tc-story-river tc-static-story-river">
-<p><div class="tc-tiddler-frame tc-tiddler-view-frame tc-tiddler-exists  tc-tagged-IJToolsUsingOpenCV" data-tags="IJToolsUsingOpenCV" data-tiddler-title="OCUtil_CntrlUvcCamera.md" role="article"><div class="tc-tiddler-title tc-clearfix"><div class="tc-titlebar"><span class="tc-tiddler-controls"><button aria-expanded="false" aria-label="more" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fmore-tiddler-actions" title="More actions"></button><span class="tc-reveal" hidden="true"></span><button aria-label="Edit this tiddler" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fedit" title="Edit this tiddler"></button><button aria-label="close" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fclose" title="Close this tiddler"></button><span class="tc-reveal"><button aria-label="fold tiddler" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Ffold" title="Fold the body of this tiddler"></button></span><span class="tc-reveal" hidden="true"></span></span><span><h2 class="tc-title">OCUtil_CntrlUvcCamera</h2></span></div><div class="tc-tiddler-info tc-popup-handle tc-reveal" hidden="true"></div></div><div class="tc-reveal"></div><div class="tc-reveal"><div class="tc-subtitle tc-clearfix">1st January 2026 at 2:28pm</div></div><div class="tc-reveal"><div class="tc-tags-wrapper"><span class="tc-tag-list-item" data-tag-title="IJToolsUsingOpenCV"><span aria-expanded="false" class="tc-tag-label tc-btn-invisible" draggable="true" style="fill:#333333;color:#333333;"><span class="tc-tag-missing">IJToolsUsingOpenCV</span></span><span class="tc-drop-down tc-reveal" hidden="true"></span></span></div></div><div class="tc-tiddler-body tc-clearfix tc-reveal"><div class="markdown">
+<p><div class="tc-tiddler-frame tc-tiddler-view-frame tc-tiddler-exists  tc-tagged-IJToolsUsingOpenCV" data-tags="IJToolsUsingOpenCV" data-tiddler-title="OCUtil_CntrlUvcCamera.md" role="article"><div class="tc-tiddler-title tc-clearfix"><div class="tc-titlebar"><span class="tc-tiddler-controls"><button aria-expanded="false" aria-label="more" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fmore-tiddler-actions" title="More actions"></button><span class="tc-reveal" hidden="true"></span><button aria-label="Edit this tiddler" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fedit" title="Edit this tiddler"></button><button aria-label="close" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fclose" title="Close this tiddler"></button><span class="tc-reveal"><button aria-label="fold tiddler" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Ffold" title="Fold the body of this tiddler"></button></span><span class="tc-reveal" hidden="true"></span></span><span><h2 class="tc-title">OCUtil_CntrlUvcCamera</h2></span></div><div class="tc-tiddler-info tc-popup-handle tc-reveal" hidden="true"></div></div><div class="tc-reveal"></div><div class="tc-reveal"><div class="tc-subtitle tc-clearfix">6th December 2026 at 10:35pm</div></div><div class="tc-reveal"><div class="tc-tags-wrapper"><span class="tc-tag-list-item" data-tag-title="IJToolsUsingOpenCV"><span aria-expanded="false" class="tc-tag-label tc-btn-invisible" draggable="true" style="fill:#333333;color:#333333;"><span class="tc-tag-missing">IJToolsUsingOpenCV</span></span><span class="tc-drop-down tc-reveal" hidden="true"></span></span></div></div><div class="tc-tiddler-body tc-clearfix tc-reveal"><div class="markdown">
 <h1>OCUtil_CntrlUvcCamera（UVCカメラ制御と解析）</h1>
 <h2>1. 概要：仕組み</h2>
 <p>USB接続された標準的なUVCカメラから映像をリアルタイムで取り込み、ImageJ上でライブ表示しながら統計解析やプロファイル計測を行うツールです。
@@ -31,8 +31,13 @@
 <ul>
 <li><strong>device</strong>: カメラのデバイス番号（通常は0から）を指定します。</li>
 <li><strong>width / height</strong>: キャプチャ解像度を指定します。</li>
+<li><strong>capture_api</strong>: カメラ接続の方式（DirectShow等）を選択します。</li>
 <li><strong>enabled_calculate_statistics</strong>: ライブ映像から平均輝度などの統計を算出し、Resultsテーブルに逐次出力します。</li>
-<li><strong>wait_time</strong>: フレーム更新の待機時間（ミリ秒）です。</li>
+<li><strong>lines_maximum</strong>: 統計を出力する行数の上限です（既定100）。</li>
+<li><strong>enabled_draw_profile</strong>: ROIの輝度プロファイルをリアルタイム表示します（ステップ3の表示はこの設定によります）。</li>
+<li><strong>vertical_profile</strong>: プロファイルを水平方向ではなく垂直方向に取得します。</li>
+<li><strong>wait_time</strong>: フレーム更新の待機時間（ミリ秒）です（既定100）。</li>
+<li><strong>one_shot</strong>: チェックを入れると、1枚だけ撮影して終了します。</li>
 </ul>
 <h3>ステップ2：ライブビューと制御</h3>
 <p><img alt="OCUtil_CntrlUvcCamera2" src="img/OCUtil_CntrlUvcCamera2.jpg">

@@ -16,7 +16,7 @@
 <body class="tc-body">
 
 <section class="tc-story-river tc-static-story-river">
-<p><div class="tc-tiddler-frame tc-tiddler-view-frame tc-tiddler-exists  tc-tagged-IJToolsUsingOpenCV" data-tags="IJToolsUsingOpenCV" data-tiddler-title="OCUtil_MeasureWidth.md" role="article"><div class="tc-tiddler-title tc-clearfix"><div class="tc-titlebar"><span class="tc-tiddler-controls"><button aria-expanded="false" aria-label="more" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fmore-tiddler-actions" title="More actions"></button><span class="tc-reveal" hidden="true"></span><button aria-label="Edit this tiddler" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fedit" title="Edit this tiddler"></button><button aria-label="close" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fclose" title="Close this tiddler"></button><span class="tc-reveal"><button aria-label="fold tiddler" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Ffold" title="Fold the body of this tiddler"></button></span><span class="tc-reveal" hidden="true"></span></span><span><h2 class="tc-title">OCUtil_MeasureWidth</h2></span></div><div class="tc-tiddler-info tc-popup-handle tc-reveal" hidden="true"></div></div><div class="tc-reveal"></div><div class="tc-reveal"><div class="tc-subtitle tc-clearfix">1st January 2026 at 2:43pm</div></div><div class="tc-reveal"><div class="tc-tags-wrapper"><span class="tc-tag-list-item" data-tag-title="IJToolsUsingOpenCV"><span aria-expanded="false" class="tc-tag-label tc-btn-invisible" draggable="true" style="fill:#333333;color:#333333;"><span class="tc-tag-missing">IJToolsUsingOpenCV</span></span><span class="tc-drop-down tc-reveal" hidden="true"></span></span></div></div><div class="tc-tiddler-body tc-clearfix tc-reveal"><div class="markdown">
+<p><div class="tc-tiddler-frame tc-tiddler-view-frame tc-tiddler-exists  tc-tagged-IJToolsUsingOpenCV" data-tags="IJToolsUsingOpenCV" data-tiddler-title="OCUtil_MeasureWidth.md" role="article"><div class="tc-tiddler-title tc-clearfix"><div class="tc-titlebar"><span class="tc-tiddler-controls"><button aria-expanded="false" aria-label="more" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fmore-tiddler-actions" title="More actions"></button><span class="tc-reveal" hidden="true"></span><button aria-label="Edit this tiddler" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fedit" title="Edit this tiddler"></button><button aria-label="close" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fclose" title="Close this tiddler"></button><span class="tc-reveal"><button aria-label="fold tiddler" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Ffold" title="Fold the body of this tiddler"></button></span><span class="tc-reveal" hidden="true"></span></span><span><h2 class="tc-title">OCUtil_MeasureWidth</h2></span></div><div class="tc-tiddler-info tc-popup-handle tc-reveal" hidden="true"></div></div><div class="tc-reveal"></div><div class="tc-reveal"><div class="tc-subtitle tc-clearfix">6th December 2026 at 10:35pm</div></div><div class="tc-reveal"><div class="tc-tags-wrapper"><span class="tc-tag-list-item" data-tag-title="IJToolsUsingOpenCV"><span aria-expanded="false" class="tc-tag-label tc-btn-invisible" draggable="true" style="fill:#333333;color:#333333;"><span class="tc-tag-missing">IJToolsUsingOpenCV</span></span><span class="tc-drop-down tc-reveal" hidden="true"></span></span></div></div><div class="tc-tiddler-body tc-clearfix tc-reveal"><div class="markdown">
 <h1>OCUtil_MeasureWidth（エッジ基準の幅・間隔計測）</h1>
 <h2>1. 概要：画像処理の仕組み</h2>
 <p>このプラグインは、画像内に引かれたラインや矩形（長方形）に沿って、物体の「幅」や「隙間の距離」を自動的に計測する高機能ツールです。
@@ -32,6 +32,11 @@
 <ul>
 <li>輪郭として抽出する強さの境界線です。</li>
 <li><strong>調整のコツ</strong>: ノイズが多い画像では値を大きく（例：100と200など）設定し、逆に薄い輪郭を拾いたい場合は小さく（例：30と60）設定します。一般的に <code class="_codified_">Threshold2</code> は <code class="_codified_">1</code> の2〜3倍程度が目安です。</li>
+</ul>
+</li>
+<li><strong>L2gradient</strong>:
+<ul>
+<li>Canny法で勾配の大きさを求める際、より正確な L2 ノルムを使うかどうかです。通常はOFFで問題ありません。</li>
 </ul>
 </li>
 <li><strong>ApertureSize (Sobelサイズ)</strong>:
@@ -58,9 +63,14 @@
 <li><strong>調整のコツ</strong>: 「DisplayProfile」で表示されるグラフの山の高さに合わせて調整します。</li>
 </ul>
 </li>
-<li><strong>DisplayCanny / Profile / Table</strong>:
+<li><strong>DisplayCanny / Profile / Table / Roi</strong>:
 <ul>
-<li>処理結果だけでなく、途中のエッジ画像や輝度グラフ、数値テーブルを表示して、設定が適切か確認できます。</li>
+<li>処理結果だけでなく、途中のエッジ画像や輝度グラフ、数値テーブルを表示して、設定が適切か確認できます。DisplayRoi は計測に使ったROIを表示します。</li>
+</ul>
+</li>
+<li><strong>TypeOfRoi</strong>:
+<ul>
+<li>計測対象とするROIの種類（line / point など）を選択します。</li>
 </ul>
 </li>
 </ul>

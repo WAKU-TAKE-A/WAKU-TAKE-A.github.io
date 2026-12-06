@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-RB0F8HLXSX"></script><script>  window.dataLayer = window.dataLayer || [];  function gtag(){dataLayer.push(arguments);}  gtag('js', new Date());  gtag('config', 'G-RB0F8HLXSX');</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6163695023100481" crossorigin="anonymous"></script>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="generator" content="TiddlyWiki" />
+<meta name="tiddlywiki-version" content="5.4.1" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="format-detection" content="telephone=no">
+<link id="faviconLink" rel="shortcut icon" href="favicon.ico">
+<link rel="stylesheet" href="static.css">
+<title>WK_RoiMan_PeriodDetector.md: WAKU-TAKE-A  PROGRAM</title>
+</head>
+<body class="tc-body">
+
+<section class="tc-story-river tc-static-story-river">
+<p><div class="tc-tiddler-frame tc-tiddler-view-frame tc-tiddler-exists  tc-tagged-IJToolsUsingOpenCV" data-tags="IJToolsUsingOpenCV" data-tiddler-title="WK_RoiMan_PeriodDetector.md" role="article"><div class="tc-tiddler-title tc-clearfix"><div class="tc-titlebar"><span class="tc-tiddler-controls"><button aria-expanded="false" aria-label="more" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fmore-tiddler-actions" title="More actions"></button><span class="tc-reveal" hidden="true"></span><button aria-label="Edit this tiddler" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fedit" title="Edit this tiddler"></button><button aria-label="close" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Fclose" title="Close this tiddler"></button><span class="tc-reveal"><button aria-label="fold tiddler" class="tc-btn-invisible tc-btn-%24%3A%2Fcore%2Fui%2FButtons%2Ffold" title="Fold the body of this tiddler"></button></span><span class="tc-reveal" hidden="true"></span></span><span><h2 class="tc-title">WK_RoiMan_PeriodDetector.md</h2></span></div><div class="tc-tiddler-info tc-popup-handle tc-reveal" hidden="true"></div></div><div class="tc-reveal"></div><div class="tc-reveal"><div class="tc-subtitle tc-clearfix">6th December 2026 at 10:35pm</div></div><div class="tc-reveal"><div class="tc-tags-wrapper"><span class="tc-tag-list-item" data-tag-title="IJToolsUsingOpenCV"><span aria-expanded="false" class="tc-tag-label tc-btn-invisible" draggable="true" style="fill:#333333;color:#333333;"><span class="tc-tag-missing">IJToolsUsingOpenCV</span></span><span class="tc-drop-down tc-reveal" hidden="true"></span></span></div></div><div class="tc-tiddler-body tc-clearfix tc-reveal"><div class="markdown">
+<h1>WK_RoiMan_PeriodDetector（ROIプロファイルの周期検出）</h1>
+<h2>1. 概要：画像処理の仕組み</h2>
+<p>選択されたROI（矩形や線など）から画像の輝度プロファイルを抽出し、自己相関関数（Autocorrelation Function）を用いて波形の反復的な「周期」を自動検出します。
+干渉縞の縞幅や、規則的に並んだ物体の間隔などを自動測定したい場合に使用します。放物線近似によるサブピクセル精度の周期と、波形の周期性の強さを示す確信度（正規化自己相関値）を算出します。
+</p>
+<h2>2. GUIの使い方</h2>
+<p><img alt="WK_RoiMan_PeriodDetector" src="img/WK_RoiMan_PeriodDetector.jpg">
+</p>
+<ul>
+<li><strong>detrend_method</strong>: 信号からベースライン（トレンド）を除去する手法を選びます。基本的には波形全体の傾きを除去する <code class="_codified_">LINEAR_REGRESSION</code>（線形回帰）を推奨します。</li>
+<li><strong>ma_window_size</strong>: トレンド除去手法に <code class="_codified_">MOVING_AVERAGE</code> を選択した場合の窓サイズ（ピクセル）です。対象とする周期よりも十分に大きな値を設定する必要があります。</li>
+<li><strong>min_period</strong>: 検出する最小周期（ピクセル）。これより短いノイズは無視されます。</li>
+<li><strong>max_period</strong>: 検出する最大周期。<code class="_codified_">0</code> に設定すると自動で計算されます。</li>
+<li>指定した上下限を含めてピークを探索します。倍周期補正・サブピクセル推定の結果も範囲内に制限します。ただし、信号長と自己相関計算に必要なサンプル数によって、評価できる最大周期は制限されます。</li>
+<li><strong>peak_method</strong>: 自己相関波形のピーク検出手法（HEIGHT または PROMINENCE）。</li>
+<li><strong>relative_threshold</strong>: ピーク検出の相対閾値（0.0～1.0）。</li>
+<li><strong>min_prominence</strong>: peak_method が <code class="_codified_">PROMINENCE</code> のときに要求する最小の突出度（プロミネンス）です（既定0.20）。</li>
+<li><strong>max_divisor</strong>: 倍周期補正で確認する約数の上限です（既定3）。検出された周期の 1/2、1/3、… が真の周期でないかを確認します。</li>
+<li><strong>half_ratio</strong>: 半周期（約数で割った周期）を採用する比率の閾値です（既定0.95）。</li>
+<li><strong>vertical_profile</strong>: チェックを入れると、プロファイルを水平方向ではなく垂直方向に取得します。</li>
+<li><strong>acf_smoothing</strong>: 自己相関波形を平滑化してからピークを探します（既定ON）。</li>
+<li><strong>enable_refresh_data</strong>: 実行前に Results Table の過去データを消去するかどうかを指定します。</li>
+</ul>
+<h2>3. 注意点</h2>
+<ul>
+<li>選択したROI内に十分な長さのプロファイルが存在しない場合や、周期性が全く見られない（ノイズのみ）場合はエラーとなり計算されません。</li>
+<li>実行結果は Results Table に追加されます。列は <code class="_codified_">ROI_Name</code> / <code class="_codified_">Center_X</code> / <code class="_codified_">Center_Y</code> / <code class="_codified_">Period</code> / <code class="_codified_">Confidence</code> / <code class="_codified_">Status</code> の6列です。
+<ul>
+<li><code class="_codified_">Period</code>: サブピクセル精度の周期</li>
+<li><code class="_codified_">Confidence</code>: 確信度スコア（1.0に近いほど強い周期性を示す）</li>
+<li><code class="_codified_">Status</code>: 検出の成否や状態</li>
+</ul>
+</li>
+</ul>
+<hr>
+<p><p><a class="tc-tiddlylink tc-tiddlylink-resolves" href="index.html"><svg class="tc-image-home-button tc-image-button" height="22pt" viewBox="0 0 128 128" width="22pt"><path d="M112.985 119.502c.01-.165.015-.331.015-.499V67.568c3.137 2.948 8.076 2.884 11.134-.174a7.999 7.999 0 00-.002-11.316L70.396 2.343A7.978 7.978 0 0064.734 0a7.957 7.957 0 00-5.656 2.343L33 28.42V8.007C33 3.585 29.41 0 25 0c-4.418 0-8 3.59-8 8.007V44.42L5.342 56.078c-3.125 3.125-3.12 8.198-.002 11.316a7.999 7.999 0 0011.316-.003l.344-.343v52.945a8.11 8.11 0 000 .007c0 4.418 3.588 8 8 8h80c4.419 0 8-3.59 8-8a8.11 8.11 0 00-.015-.498zM97 112V51.574L64.737 19.31 33 51.048V112h64z" fill-rule="evenodd"></path></svg>Homeへ</a><svg class="tc-image-blank tc-image-button" height="22pt" viewBox="0 0 128 128" width="22pt"></svg><a class="tc-tiddlylink tc-tiddlylink-resolves" href="IJToolsUsingOpenCV_001.html"><svg class="tc-image-up-arrow tc-image-button" height="22pt" viewBox="0 0 128 128" width="22pt"><path d="M63.892.281c2.027 0 4.054.77 5.6 2.316l55.98 55.98a7.92 7.92 0 010 11.196c-3.086 3.085-8.104 3.092-11.196 0L63.894 19.393 13.513 69.774a7.92 7.92 0 01-11.196 0c-3.085-3.086-3.092-8.105 0-11.196l55.98-55.98A7.892 7.892 0 0163.893.28z"></path></svg>IJToolsUsingOpenCVへ</a></p></p>
+</div></div>
+</div></p>
+</section>
+</body>
+</html>
+
