@@ -22,6 +22,38 @@ def get_json(url):
     with urllib.request.urlopen(req, timeout=25) as r:
         return json.loads(r.read().decode("utf-8"))
 
+def image_size(url):
+    """(width, height) of a remote image from its header bytes, or None."""
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as r:
+            data = r.read(65536)
+    except Exception:
+        return None
+    try:
+        if data[:6] in (b"GIF87a", b"GIF89a"):
+            return (int.from_bytes(data[6:8], "little"), int.from_bytes(data[8:10], "little"))
+        if data[:8] == b"\x89PNG\r\n\x1a\n":
+            return (int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big"))
+        if data[:2] == b"\xff\xd8":  # JPEG: scan for SOF0/SOF2
+            i = 2
+            while i + 9 < len(data):
+                if data[i] != 0xFF:
+                    i += 1; continue
+                marker = data[i + 1]
+                if marker in (0xC0, 0xC1, 0xC2):
+                    h = int.from_bytes(data[i + 5:i + 7], "big")
+                    w = int.from_bytes(data[i + 7:i + 9], "big")
+                    return (w, h)
+                seg = int.from_bytes(data[i + 2:i + 4], "big")
+                if seg < 2: break
+                i += 2 + seg
+        if data[:4] == b"RIFF" and data[8:12] == b"WEBP" and data[12:16] == b"VP8X":
+            return (int.from_bytes(data[24:27], "little") + 1, int.from_bytes(data[27:30], "little") + 1)
+    except Exception:
+        return None
+    return None
+
 def fetch_feed(url):
     req = urllib.request.Request(url, headers={"User-Agent": "home-v2-build/1.0"})
     with urllib.request.urlopen(req, timeout=25) as r:
@@ -37,7 +69,14 @@ def fetch_feed(url):
         except Exception: dt = None
         thumb = None
         m = re.search(r'<img[^>]+src="(https?://[^"]+)"', body)
-        if m and "feedburner" not in m.group(1): thumb = m.group(1)
+        if m and "feedburner" not in m.group(1):
+            cand = m.group(1)
+            wh = image_size(cand)
+            # First body image stays the rule, but tiny or banner-shaped
+            # images (e.g. 88x31 link banners) are rejected: the card
+            # would upscale them ~4x into a blurry crop.
+            if wh and wh[0] >= 400 and 1.2 <= wh[0] / max(1, wh[1]) <= 2.5:
+                thumb = cand
         if not thumb:
             mt = item.find("media:thumbnail", NS)
             if mt is not None and mt.get("url"):
@@ -242,7 +281,6 @@ def main():
 </main>
 
 <footer>
-  <nav class="foot-nav"><a href="./caution.html">注意点</a></nav>
   <span>© 2026 {esc(site['name'])}</span>
 </footer>
 <script>

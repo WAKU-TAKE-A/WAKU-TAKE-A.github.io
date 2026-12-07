@@ -5,7 +5,7 @@
   "desc": "ImageJ plugins using OpenCV",
   "lang": "Java",
   "stars": 3,
-  "updated": "2026-12-03",
+  "updated": "2026-12-06",
   "featured": true,
   "icon": "assets/proj-ijtoolsusingopencv.svg",
   "bg": "assets/proj-bg-ijtoolsusingopencv.svg"
@@ -283,7 +283,7 @@
    "url": "https://waku-take-a.blogspot.com/2026/06/aiweaknesses001.html",
    "date": "2026.06.15",
    "sort": 1781531169.0,
-   "image": null
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhc3lBV1DE8rExFUgD5Ldlsjy7nJH8MqbVXBPj28uFKlN7mfR6VnvDzrUhUxwHaS0_Oqm2FXBqYKuQ1RT95ZrnhOMf-YSUsYvnEje-dhewIgsEt0ImvhyphenhyphenXV4swPUcNtnejWrPQ4ECYxaJeNv0qH9JtJpuc27jdiH-WEYEgcNTgQY5VLylzggosaBZ4w7ok/s800/1000025345.jpg"
   },
   {
    "title": "ナレッジカットオフ-2026/05/14",
@@ -339,7 +339,7 @@
    "url": "https://waku-take-a.blogspot.com/2020/05/mstscexe-5.html",
    "date": "2020.05.10",
    "sort": 1589072700.0,
-   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEkGo0OtPciYyld4Oy9tHZAqSVnD__dyTBsWw7YsxdiRHptQTt9sGjltekVVrZKBkwtNfZt2AkDy68-PT1j04T4_izod18gI6m7xfmx_84_EqfcfOhCBoD9WNi3786gH4DR3Zhy6W8qPY/s1600/rdp001.jpg"
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhEkGo0OtPciYyld4Oy9tHZAqSVnD__dyTBsWw7YsxdiRHptQTt9sGjltekVVrZKBkwtNfZt2AkDy68-PT1j04T4_izod18gI6m7xfmx_84_EqfcfOhCBoD9WNi3786gH4DR3Zhy6W8qPY/s800/rdp001.jpg"
   },
   {
    "title": "リモートデスクトップ接続(mstsc.exe)について その4",
@@ -367,7 +367,7 @@
    "url": "https://waku-take-a.blogspot.com/2020/04/grep.html",
    "date": "2020.04.20",
    "sort": 1587354840.0,
-   "image": "https://sakura-editor.github.io/sakura_ed.gif"
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhi0-qM6Mgr3cg_3PUTAn0HAVYjpvn_suE9GJc8Bn0MAteHBy9C6DOSrapzqXfhyphenhyphenQM3ezR2N1g816dLWdZ43yKc5apUO4-MvX9H__5WFLTRM0IcbF1lZiAT7AVJMEa30yy7jJOpjrACmmWuqC7VEHlSTCeu6elNkV_uJBkeUm5HYesCclttyvDltcvWjH4/s800/1000025347.png"
   },
   {
    "title": "リモートデスクトップ接続(mstsc.exe)について その2",
@@ -388,7 +388,7 @@
    "url": "https://waku-take-a.blogspot.com/2019/07/ironpythonvisual-studio-code-02.html",
    "date": "2019.07.01",
    "sort": 1561990140.0,
-   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEga8zP2YjE1Kyq5pCO4iTLlecjTbb8VixZVYOJ0CyX38sTu31KJy31ga-aLLclga9FhSWzjLyvY8DNKHU8UMG7Gt4l8rehaMl50RjUdQO736_DPYk_e7V0Fx2tiBlIGkJ7VqNRv5KRa3P4/s1600/ExampleOfDatabinding2_003.jpg"
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEga8zP2YjE1Kyq5pCO4iTLlecjTbb8VixZVYOJ0CyX38sTu31KJy31ga-aLLclga9FhSWzjLyvY8DNKHU8UMG7Gt4l8rehaMl50RjUdQO736_DPYk_e7V0Fx2tiBlIGkJ7VqNRv5KRa3P4/s800/ExampleOfDatabinding2_003.jpg"
   },
   {
    "title": "Googleフォームのテスト",
@@ -402,7 +402,7 @@
    "url": "https://waku-take-a.blogspot.com/2019/05/visual-studio.html",
    "date": "2019.05.26",
    "sort": 1558841280.0,
-   "image": null
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1sOwi4iFHXJ49CnrQjlNbKuyfEKoZ7MZnQu-dElSWi4vLthL5veCrJgD8zA6Ju3pRHqdI6uSzCx-pAFt7rg-g6XmWl7Ba-Bv1_wvNAYeBtxZi7vEWgy_PykFL4mSl0m8Rv3iLDZ2smqimNhO798f6tI-yq5spTLm2W-dkMIoQIjLmraJGw30JKdBzUHU/s1600/1000025350.png"
   },
   {
    "title": "Python3でDigest認証",
@@ -430,7 +430,7 @@
    "url": "https://waku-take-a.blogspot.com/2019/02/visualstudio2017livet.html",
    "date": "2019.02.28",
    "sort": 1551363120.0,
-   "image": "https://okazuki.gallerycdn.vsassets.io/extensions/okazuki/livet/2.2.1/1545805416958/Microsoft.VisualStudio.Services.Icons.Default"
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhprVtn3DuICvSm2-O_pqkPtiIOrXK8QGqHNPl-apqSs7dO-kL1JA2TKSfOcbWpj7GWMrvbC4YYFmfvObWKiyjHio2CuSEujynQ9dZ4l5dGU5ylMTWUhXLHIIkRsMVYxXQ4KfByK_HnouzGtSssOjWWgLOIlgFAmST_-L_UFYQuueTZr21irT9TmEQauGw/s800/1000025346.png"
   },
   {
    "title": "IronPythonからOpenCVを利用する その4",
@@ -521,14 +521,14 @@
    "url": "https://waku-take-a.blogspot.com/2018/08/bloggermarkdownimage2.html",
    "date": "2018.08.09",
    "sort": 1533821340.0,
-   "image": "https://3.bp.blogspot.com/～～/s1600/lena-std.jpg"
+   "image": "https://3.bp.blogspot.com/-lTkp3hxytYE/W2R6KcOe8gI/AAAAAAAABEg/pESiIObu2bMHC8cl0a2Jo7AWJe6_3z3WgCKgBGAs/s800/lena-std.jpg"
   },
   {
    "title": "Bloggerの投稿のURL名を自分で決める",
    "url": "https://waku-take-a.blogspot.com/2018/08/hoge-001.html",
    "date": "2018.08.02",
    "sort": 1533207660.0,
-   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiSycLnyC1z6bcMnWQ87tK_4w1m2fHUF6T1Hh26YuKHuWu4KizJboQOOUEFiejL5XrGFL2Qj7Qz6AEvFlDzR7TigtlCngakl5BluhVAt2fYtHbCxvaIM364ER7_0MI2cOz6GwOy8E7O274/s640/hoge_005.jpg"
+   "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiSycLnyC1z6bcMnWQ87tK_4w1m2fHUF6T1Hh26YuKHuWu4KizJboQOOUEFiejL5XrGFL2Qj7Qz6AEvFlDzR7TigtlCngakl5BluhVAt2fYtHbCxvaIM364ER7_0MI2cOz6GwOy8E7O274/s800/hoge_005.jpg"
   },
   {
    "title": "BloggerでMarkdownを利用する",
