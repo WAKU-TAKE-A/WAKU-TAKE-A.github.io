@@ -25,10 +25,6 @@
     <a class="btn btn--accent" href="https://x.com/WAKU_TAKE_A" target="_blank" rel="noopener">X</a>
     <a class="btn btn--accent" href="./caution.html">注意点</a>
   </div>
-  <div class="search">
-    <input id="q" type="search" placeholder="このページ内のカードを検索（例: ImageJ、Python、PowerPoint）" aria-label="カード検索">
-    <span class="search-hint">入力すると 記事 / 作成したソフト が絞り込まれます</span>
-  </div>
 </section>
 
 <main>
@@ -70,7 +66,7 @@
         <h3 class="card-title">Visual Studioのソリューションファイルのダウングレード</h3></div></a><a class="card" href="https://waku-take-a.blogspot.com/2018/07/markdown-toc.html" target="_blank" rel="noopener"><div class="card-media"><img src="assets/blog-fallback.svg" alt="" loading="lazy"></div>
         <div class="card-body"><div class="card-meta"><span class="card-date">2018.07.02</span></div>
         <h3 class="card-title">Markdown TOCのすすめ</h3></div></a></div>
-    
+    <p class="note">一部のカードはキャッシュから表示しています</p>
     <p class="more"><a href="https://waku-take-a.blogspot.com/" target="_blank" rel="noopener">Bloggerでブログをすべて見る →</a></p>
   </section>
 
@@ -116,17 +112,5 @@
 <footer>
   <span>© 2026 WAKU-TAKE-A PROGRAM</span>
 </footer>
-<script>
-const q = document.getElementById('q');
-q.addEventListener('input', () => {
-  const v = q.value.trim().toLowerCase();
-  document.querySelectorAll('[data-search]').forEach(el => {
-    el.style.display = (!v || el.dataset.search.includes(v)) ? '' : 'none';
-  });
-});
-document.addEventListener('keydown', e => {
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); q.focus(); }
-});
-</script>
 </body>
 </html>

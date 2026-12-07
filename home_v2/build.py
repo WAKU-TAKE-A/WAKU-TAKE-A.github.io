@@ -236,10 +236,6 @@ def main():
     <a class="btn btn--accent" href="https://x.com/WAKU_TAKE_A" target="_blank" rel="noopener">X</a>
     <a class="btn btn--accent" href="./caution.html">注意点</a>
   </div>
-  <div class="search">
-    <input id="q" type="search" placeholder="このページ内のカードを検索（例: ImageJ、Python、PowerPoint）" aria-label="カード検索">
-    <span class="search-hint">入力すると 記事 / 作成したソフト が絞り込まれます</span>
-  </div>
 </section>
 
 <main>
@@ -283,18 +279,6 @@ def main():
 <footer>
   <span>© 2026 {esc(site['name'])}</span>
 </footer>
-<script>
-const q = document.getElementById('q');
-q.addEventListener('input', () => {{
-  const v = q.value.trim().toLowerCase();
-  document.querySelectorAll('[data-search]').forEach(el => {{
-    el.style.display = (!v || el.dataset.search.includes(v)) ? '' : 'none';
-  }});
-}});
-document.addEventListener('keydown', e => {{
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {{ e.preventDefault(); q.focus(); }}
-}});
-</script>
 </body>
 </html>
 """
