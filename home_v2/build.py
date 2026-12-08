@@ -111,6 +111,10 @@ def esc(s): return html.escape(s or "", quote=True)
 def main():
     cfg = json.loads(SOURCES.read_text(encoding="utf-8"))
     site = cfg["site"]
+    # Support files (style, caution page, images) live in common/ so that
+    # only index.html needs to sit next to the old site's pages.
+    if site.get("blog_fallback_image") and not site["blog_fallback_image"].startswith(("http", "common/")):
+        site["blog_fallback_image"] = "common/" + site["blog_fallback_image"]
     cache = {}
     if CACHE.exists():
         try: cache = json.loads(CACHE.read_text(encoding="utf-8"))
@@ -133,7 +137,7 @@ def main():
             used_cache = True
         info["featured"] = bool(p.get("featured"))
         info["icon"] = p.get("icon", "")
-        info["bg"] = p.get("bg", "")
+        info["bg"] = ("common/" + p["bg"]) if p.get("bg") else ""
         projects.append(info)
 
     latest = []
@@ -178,7 +182,7 @@ def main():
         if w.get("banner"):
             import base64 as _b64, os as _os
             _stem = _os.path.splitext(w["banner"])[0]
-            _jpg = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "assets", "banners", _stem + ".jpg")
+            _jpg = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "common", "assets", "banners", _stem + ".jpg")
             if _os.path.exists(_jpg):
                 _src = "data:image/jpeg;base64," + _b64.b64encode(open(_jpg, "rb").read()).decode()
             else:
@@ -225,7 +229,7 @@ def main():
 <meta name="robots" content="noindex, nofollow">
 <title>{esc(site['name'])}｜{esc(site['hero_jp'])}</title>
 <meta name="description" content="{esc(site['hero_lead'])}">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./common/style.css">
 </head>
 <body>
 <header class="header">
@@ -242,7 +246,7 @@ def main():
     <a class="btn btn--accent" href="#writing">ブログ</a>
     <a class="btn btn--accent" href="#software">作成したソフト</a>
     <a class="btn btn--accent" href="https://x.com/WAKU_TAKE_A" target="_blank" rel="noopener">X</a>
-    <a class="btn btn--accent" href="./caution.html">注意点</a>
+    <a class="btn btn--accent" href="./common/caution.html">注意点</a>
   </div>
 </section>
 

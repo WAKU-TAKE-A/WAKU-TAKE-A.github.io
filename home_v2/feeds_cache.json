@@ -8,7 +8,7 @@
   "updated": "2026-12-06",
   "featured": true,
   "icon": "assets/proj-ijtoolsusingopencv.svg",
-  "bg": "assets/proj-bg-ijtoolsusingopencv.svg"
+  "bg": "common/assets/proj-bg-ijtoolsusingopencv.svg"
  },
  "repo:IJToolsUsingOnnxruntime": {
   "name": "IJToolsUsingOnnxruntime",
@@ -19,7 +19,7 @@
   "updated": "2026-11-09",
   "featured": true,
   "icon": "assets/proj-ijtoolsusingonnxruntime.svg",
-  "bg": "assets/proj-bg-ijtoolsusingonnxruntime.svg"
+  "bg": "common/assets/proj-bg-ijtoolsusingonnxruntime.svg"
  },
  "repo:adoc-pptx-compiler": {
   "name": "adoc-pptx-compiler",
@@ -30,7 +30,7 @@
   "updated": "2026-11-11",
   "featured": false,
   "icon": "assets/proj-adoc-pptx-compiler.svg",
-  "bg": "assets/proj-bg-adoc-pptx-compiler.svg"
+  "bg": "common/assets/proj-bg-adoc-pptx-compiler.svg"
  },
  "repo:axis-vapix-configurator": {
   "name": "axis-vapix-configurator",
@@ -41,7 +41,7 @@
   "updated": "2026-11-21",
   "featured": false,
   "icon": "assets/proj-axis-vapix-configurator.svg",
-  "bg": "assets/proj-bg-axis-vapix-configurator.svg"
+  "bg": "common/assets/proj-bg-axis-vapix-configurator.svg"
  },
  "repo:md-pptx-injector": {
   "name": "md-pptx-injector",
@@ -52,7 +52,7 @@
   "updated": "2026-10-17",
   "featured": false,
   "icon": "assets/proj-md-pptx-injector.svg",
-  "bg": "assets/proj-bg-md-pptx-injector.svg"
+  "bg": "common/assets/proj-bg-md-pptx-injector.svg"
  },
  "https://waku-take-a.blogspot.com/feeds/posts/default?alt=rss&max-results=30": [
   {
@@ -275,7 +275,7 @@
   "updated": "2026-11-13",
   "featured": false,
   "icon": "assets/proj-local-perspective-correction.svg",
-  "bg": "assets/proj-bg-local-perspective-correction.svg"
+  "bg": "common/assets/proj-bg-local-perspective-correction.svg"
  },
  "https://waku-take-a.blogspot.com/feeds/posts/default?alt=rss&max-results=200": [
   {
