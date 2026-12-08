@@ -234,7 +234,7 @@ def main():
 <body>
 <header class="header">
   <a class="brand" href="#top"><span class="brand-mark">W</span><span>{esc(site['name'])}</span><span class="badge">{esc(site['test_label'])}</span></a>
-  <nav><a href="#articles">記事</a><a href="#writing">ブログ</a><a href="#software">作成したソフト</a><a href="#origin">初心</a></nav>
+  <nav><a href="#articles">OSSのTIPS</a><a href="#writing">ブログ</a><a href="#software">作成したソフト</a><a href="https://x.com/WAKU_TAKE_A">X</a><a href="./common/caution.html">注意点</a></nav>
 </header>
 
 <section class="hero" id="top">
