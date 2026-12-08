@@ -82,8 +82,12 @@ def fetch_feed(url):
             if mt is not None and mt.get("url"):
                 # Blogger gives a 72px thumbnail; the same URL serves larger sizes.
                 thumb = mt.get("url").replace("/s72-c/", "/s800/")
+        iw = ih = 0
+        if thumb:
+            wh = image_size(thumb)
+            if wh: iw, ih = wh
         items.append({"title": title, "url": link, "date": dt.strftime("%Y.%m.%d") if dt else "",
-                      "sort": dt.timestamp() if dt else 0, "image": thumb})
+                      "sort": dt.timestamp() if dt else 0, "image": thumb, "iw": iw, "ih": ih})
     items.sort(key=lambda x: x["sort"], reverse=True)
     return items
 
@@ -187,7 +191,11 @@ def main():
 
     def card_html(c):
         img = c.get("image") or site.get("blog_fallback_image", "")
-        media = f'<div class="card-media"><img src="{esc(img)}" alt="" loading="lazy"></div>' if img else ""
+        # Large images fill the 16:9 frame (cover). Small ones are shown
+        # at natural size (scale-down) instead of being upscaled blurry.
+        small = bool(c.get("iw") and (c["iw"] < 400 or c.get("ih", 0) < 225))
+        cls = "card-media card-media--small" if small else "card-media"
+        media = f'<div class="{cls}"><img src="{esc(img)}" alt="" loading="lazy"></div>' if img else ""
         date = f'<span class="card-date">{esc(c["date"])}</span>' if c.get("date") else ""
         return f"""<a class="card" href="{esc(c['url'])}" target="_blank" rel="noopener">{media}
         <div class="card-body"><div class="card-meta">{date}</div>

@@ -92,3 +92,4 @@ footer a{text-decoration:none}
 .more { text-align: right; margin: 14px 0 0; }
 .more a { color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; }
 .more a:hover { text-decoration: underline; }
+.card-media--small img { object-fit: scale-down; }
