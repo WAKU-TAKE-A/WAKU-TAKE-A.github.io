@@ -2,7 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://waku-take-a.github.io/</loc>
-    <lastmod>2026-12-06T15:28:52+09:00</lastmod>
+    <lastmod>2026-12-09T00:00:00+09:00</lastmod>
+  </url>
+  <url>
+    <loc>https://waku-take-a.github.io/wiki.html</loc>
+    <lastmod>2026-12-09T00:00:00+09:00</lastmod>
   </url>
   <url>
     <loc>https://waku-take-a.github.io/08_About_VS_Settings.html</loc>
